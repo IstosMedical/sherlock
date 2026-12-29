@@ -592,24 +592,13 @@ footer {
 }
 
 /* =========================================================
-   16. PRINT PAGE CONFIGURATION
+   16. PRINT CONFIGURATION - 150 MM X 100 MM LANDSCAPE
 ========================================================= */
-
-/*
-   LANDSCAPE STICKER
-   Width  = 150mm
-   Height = 100mm
-*/
 
 @page {
     size: 150mm 100mm;
     margin: 0;
 }
-
-
-/* =========================================================
-   17. COMMON PRINT SETTINGS
-========================================================= */
 
 @media print {
 
@@ -625,7 +614,7 @@ footer {
         height: 100mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: white !important;
+        background: #fff !important;
     }
 
     header,
@@ -666,33 +655,32 @@ footer {
     #labelPage .card > h2 {
         display: none !important;
     }
-}
 
+    #stickerLabel {
+        display: none !important;
+    }
 
-/* =========================================================
-   18. COMPACT LANDSCAPE SHIPPING LABEL
-========================================================= */
-
-@media print {
+    /* LABEL SHELL
+       Padding creates the safe area. Never use margin here,
+       because the printer clips the page edge. */
 
     .label-preview {
         display: flex !important;
         flex-direction: column !important;
 
         width: 150mm !important;
-        height: 100mm !important;
         max-width: 150mm !important;
+        height: 100mm !important;
 
         margin: 0 !important;
-        padding: 2mm !important;
+        padding: 2mm 4mm 2mm 9mm !important;
 
-        border: 1px solid #17324f !important;
+        border: none !important;
         overflow: hidden !important;
-
-        background: white !important;
+        background: #fff !important;
     }
 
-    /* TOP ISTOS HEADER */
+    /* TOP HEADER */
 
     .brand-header {
         display: flex !important;
@@ -700,10 +688,10 @@ footer {
         gap: 6px !important;
 
         min-height: 10mm !important;
-        padding: 2mm !important;
+        padding: 2mm 3mm !important;
 
         background: #17324f !important;
-        color: white !important;
+        color: #fff !important;
     }
 
     .brand-header img.brand-logo {
@@ -716,20 +704,22 @@ footer {
     }
 
     .brand-company {
-        font-size: 15px !important;
+        font-size: 18px !important;
         line-height: 1.1 !important;
     }
 
     .brand-subtitle {
-        font-size: 8px !important;
+        font-size: 10px !important;
         line-height: 1.1 !important;
     }
 
-    /* TWO-COLUMN BODY */
+    /* TWO COLUMNS */
 
     .shipping-grid {
         display: grid !important;
         grid-template-columns: 55% 45% !important;
+        width: 100% !important;
+        min-width: 0 !important;
 
         flex: 1 1 auto !important;
         min-height: 0 !important;
@@ -746,30 +736,27 @@ footer {
         border-right: 1px solid #17324f !important;
     }
 
-    /* SECTION HEADINGS */
-
     .shipping-column .label-section {
         margin: 0 !important;
-        padding: 1.5mm !important;
+        padding: 1.5mm 2mm !important;
 
         background: #245781 !important;
-        color: white !important;
+        color: #fff !important;
 
-        font-size: 9px !important;
+        font-size: 12px !important;
         line-height: 1.1 !important;
     }
-
-    /* INSTITUTION NAME */
 
     .institution-name {
         margin: 0 !important;
         padding: 1.5mm 1mm !important;
 
-        font-size: 11px !important;
+        font-size: 15px !important;
+        font-weight: bold !important;
         line-height: 1.15 !important;
-    }
 
-    /* COMPACT FIELD ROWS */
+        overflow-wrap: anywhere !important;
+    }
 
     .shipping-column .label-row {
         display: flex !important;
@@ -784,23 +771,23 @@ footer {
 
     .shipping-column .label-row strong {
         width: auto !important;
-
-        font-size: 7px !important;
+        font-size: 10px !important;
+        font-weight: bold !important;
         line-height: 1.1 !important;
-
         color: #245781 !important;
     }
 
     .shipping-column .label-value {
-        font-size: 8px !important;
-        line-height: 1.15 !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
         white-space: pre-wrap !important;
         overflow-wrap: anywhere !important;
     }
 
-    /* SENDER SECTION */
+    /* SENDER */
 
     .sender-section {
+        width: 100% !important;
         flex: 0 0 auto !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -809,13 +796,14 @@ footer {
     .sender-brand {
         display: flex !important;
         align-items: center !important;
+        width: 100% !important;
 
         gap: 5px !important;
         min-height: 8mm !important;
-        padding: 1mm 2mm !important;
+        padding: 1mm 3mm !important;
 
         background: #245781 !important;
-        color: white !important;
+        color: #fff !important;
     }
 
     .sender-brand img.sender-logo {
@@ -833,161 +821,16 @@ footer {
     }
 
     .sender-company {
-        font-size: 13px !important;
+        font-size: 17px !important;
         line-height: 1.1 !important;
     }
 
     .sender-section p {
-        margin: 1mm 2mm !important;
+        margin: 1mm 3mm !important;
         padding: 0 !important;
-
-        font-size: 7.5px !important;
-        line-height: 1.2 !important;
-    }
-
-    /* HIDE SEPARATE STICKER TABLE */
-
-    #stickerLabel {
-        display: none !important;
-    }
-}
-
-/* =========================================================
-   FIX LEFT-SIDE CUTTING - 150 x 100 MM STICKER
-========================================================= */
-
-@media print {
-
-    @page {
-        size: 150mm 100mm;
-        margin: 0;
-    }
-
-    html,
-    body {
-        width: 150mm !important;
-        height: 100mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    main,
-    #labelPage,
-    #labelPage .card {
-        width: 150mm !important;
-        max-width: 150mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    /* ADD SAFE PRINTING MARGINS */
-
-    .label-preview {
-        width: 140mm !important;
-        max-width: 140mm !important;
-        height: 94mm !important;
-
-        margin: 3mm 5mm !important;
-        padding: 1mm !important;
-
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-
-        border: none !important;
-    }
-
-    /* PRESERVE TWO COLUMNS */
-
-    .shipping-grid {
-        display: grid !important;
-        grid-template-columns: 55% 45% !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .shipping-column {
-        min-width: 0 !important;
-        padding: 0 1mm !important;
-    }
-
-    /* PREVENT TEXT OVERFLOW */
-
-    .label-value,
-    .institution-name,
-    .sender-section p {
-        overflow-wrap: anywhere !important;
-        word-break: normal !important;
-    }
-
-    /* KEEP SENDER WITHIN STICKER */
-
-    .sender-section {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .sender-brand {
-        width: 100% !important;
-    }
-}
-
-/* ============================================
-   INCREASE SHIPPING LABEL PRINT FONT SIZES
-============================================ */
-
-@media print {
-
-    /* SECTION HEADINGS */
-
-    .shipping-column .label-section {
-        font-size: 12px !important;
-    }
-
-    /* INSTITUTION NAME */
-
-    .institution-name {
-        font-size: 15px !important;
-        font-weight: bold !important;
-    }
-
-    /* FIELD HEADINGS */
-
-    .shipping-column .label-row strong {
-        font-size: 10px !important;
-        font-weight: bold !important;
-    }
-
-    /* FIELD VALUES */
-
-    .shipping-column .label-value {
-        font-size: 12px !important;
-        line-height: 1.2 !important;
-    }
-
-    /* TOP COMPANY NAME */
-
-    .brand-company {
-        font-size: 18px !important;
-    }
-
-    /* TOP SUBTITLE */
-
-    .brand-subtitle {
-        font-size: 10px !important;
-    }
-
-    /* BOTTOM COMPANY NAME */
-
-    .sender-company {
-        font-size: 17px !important;
-    }
-
-    /* SENDER ADDRESS AND PHONE */
-
-    .sender-section p {
         font-size: 10px !important;
         line-height: 1.25 !important;
+        overflow-wrap: anywhere !important;
     }
 }
 </style>
