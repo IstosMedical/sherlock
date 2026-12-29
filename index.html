@@ -852,6 +852,85 @@ footer {
     }
 }
 
+/* =========================================================
+   FIX LEFT-SIDE CUTTING - 150 x 100 MM STICKER
+========================================================= */
+
+@media print {
+
+    @page {
+        size: 150mm 100mm;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 150mm !important;
+        height: 100mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    main,
+    #labelPage,
+    #labelPage .card {
+        width: 150mm !important;
+        max-width: 150mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* ADD SAFE PRINTING MARGINS */
+
+    .label-preview {
+        width: 140mm !important;
+        max-width: 140mm !important;
+        height: 94mm !important;
+
+        margin: 3mm 5mm !important;
+        padding: 1mm !important;
+
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+
+        border: none !important;
+    }
+
+    /* PRESERVE TWO COLUMNS */
+
+    .shipping-grid {
+        display: grid !important;
+        grid-template-columns: 55% 45% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .shipping-column {
+        min-width: 0 !important;
+        padding: 0 1mm !important;
+    }
+
+    /* PREVENT TEXT OVERFLOW */
+
+    .label-value,
+    .institution-name,
+    .sender-section p {
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    /* KEEP SENDER WITHIN STICKER */
+
+    .sender-section {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sender-brand {
+        width: 100% !important;
+    }
+}
 </style>
 </head>
 
