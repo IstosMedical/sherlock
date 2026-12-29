@@ -387,6 +387,132 @@ footer {
         line-height: 1.4;
     }
 }
+
+/* TWO-COLUMN SHIPPING LABEL */
+
+.shipping-grid {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    border-bottom: 1px solid #17324f;
+}
+
+.shipping-column {
+    min-width: 0;
+    padding: 0 8px 10px;
+}
+
+.shipping-column:first-child {
+    border-right: 1px solid #17324f;
+}
+
+.shipping-column .label-section {
+    margin-top: 0;
+    font-size: 12px;
+    padding: 9px;
+}
+
+.shipping-column .label-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 11px;
+}
+
+.shipping-column .label-row strong {
+    width: auto;
+    font-size: 9px;
+    color: #245781;
+}
+
+.shipping-column .label-value {
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.institution-name {
+    font-size: 14px;
+    padding: 8px 5px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.sender-section {
+    padding-bottom: 5px;
+}
+
+.sender-section .label-section {
+    margin-top: 0;
+}
+
+.sender-section p {
+    margin: 8px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* A5 PRINT SETTINGS */
+
+@media print {
+
+    @page {
+        size: A5 portrait;
+        margin: 6mm;
+    }
+
+    .label-preview {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px;
+        border: 1px solid black;
+    }
+
+    .label-header {
+        font-size: 14px;
+        padding: 9px;
+    }
+
+    .shipping-grid {
+        display: grid !important;
+        grid-template-columns: 55% 45% !important;
+    }
+
+    .shipping-column {
+        padding: 0 5px 8px;
+    }
+
+    .shipping-column .label-row {
+        padding: 5px 3px;
+    }
+
+    .shipping-column .label-value {
+        font-size: 10px;
+    }
+
+    .institution-name {
+        font-size: 12px;
+    }
+
+    .sender-section p {
+        font-size: 10px;
+    }
+}
+
+/* MOBILE SCREEN */
+
+@media screen and (max-width: 600px) {
+
+    .shipping-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shipping-column:first-child {
+        border-right: none;
+        border-bottom: 1px solid #17324f;
+    }
+}
+    
 </style>
 </head>
 
