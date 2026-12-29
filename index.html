@@ -591,31 +591,41 @@ footer {
     }
 }
 
-
 /* =========================================================
    16. PRINT PAGE CONFIGURATION
 ========================================================= */
 
-@page {
-    size: A5 portrait;
-    margin: 6mm;
-}
+/*
+   LANDSCAPE STICKER
+   Width  = 150mm
+   Height = 100mm
+*/
 
-@page stickerPage {
+@page {
     size: 150mm 100mm;
     margin: 0;
 }
 
 
 /* =========================================================
-   17. COMMON PRINT STYLES
+   17. COMMON PRINT SETTINGS
 ========================================================= */
 
 @media print {
 
     * {
+        box-sizing: border-box !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 150mm !important;
+        height: 100mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
     }
 
     header,
@@ -626,15 +636,11 @@ footer {
         display: none !important;
     }
 
-    body {
-        margin: 0;
-        background: white;
-    }
-
     main {
-        margin: 0;
-        padding: 0;
-        max-width: none;
+        width: 150mm !important;
+        max-width: 150mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .page {
@@ -643,154 +649,206 @@ footer {
 
     #labelPage {
         display: block !important;
+        width: 150mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
-    .card {
-        margin: 0;
-        padding: 0;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
+    #labelPage .card {
+        width: 150mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
     }
 
-    .card > h2 {
-        display: none;
-    }
-}
-
-
-/* =========================================================
-   18. A5 SHIPPING LABEL PRINTING
-========================================================= */
-
-@media print {
-
-    body:not(.print-sticker) .label-preview {
-        width: 100%;
-        max-width: 100%;
-        padding: 8px;
-        border: 1px solid black;
-        font-size: 11px;
-    }
-
-    body:not(.print-sticker) .label-header {
-        background: var(--navy) !important;
-        color: white !important;
-        padding: 8px 10px;
-    }
-
-    body:not(.print-sticker) .label-section {
-        background: var(--blue) !important;
-        color: white !important;
-        padding: 7px;
-        font-size: 11px;
-    }
-
-    body:not(.print-sticker) .shipping-grid {
-        display: grid;
-        grid-template-columns: 55% 45%;
-    }
-
-    body:not(.print-sticker) .shipping-column {
-        padding: 0 5px 8px;
-    }
-
-    body:not(.print-sticker) .shipping-column .label-row {
-        padding: 5px 3px;
-    }
-
-    body:not(.print-sticker) .shipping-column .label-value {
-        font-size: 10px;
-    }
-
-    body:not(.print-sticker) .institution-name {
-        font-size: 12px;
-    }
-
-    body:not(.print-sticker) .brand-header {
-        padding: 7px 10px;
-        background: var(--navy) !important;
-        color: white !important;
-    }
-
-    body:not(.print-sticker) .brand-company {
-        font-size: 19px;
-    }
-
-    body:not(.print-sticker) .brand-subtitle {
-        font-size: 9px;
-    }
-
-    body:not(.print-sticker) .sender-brand {
-        padding: 6px 10px;
-        background: var(--blue) !important;
-        color: white !important;
-    }
-
-    body:not(.print-sticker) .sender-company {
-        font-size: 16px;
-    }
-
-    body:not(.print-sticker) .sender-section p {
-        font-size: 10px;
-    }
-
-    body:not(.print-sticker) .sticker-label {
+    #labelPage .card > h2 {
         display: none !important;
     }
 }
 
 
 /* =========================================================
-   19. 150 MM X 100 MM STICKER PRINTING
+   18. COMPACT LANDSCAPE SHIPPING LABEL
 ========================================================= */
 
 @media print {
 
-    body.print-sticker #labelPage {
-        display: block !important;
+    .label-preview {
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 150mm !important;
+        height: 100mm !important;
+        max-width: 150mm !important;
+
+        margin: 0 !important;
+        padding: 2mm !important;
+
+        border: 1px solid #17324f !important;
+        overflow: hidden !important;
+
+        background: white !important;
     }
 
-    body.print-sticker .label-preview {
+    /* TOP ISTOS HEADER */
+
+    .brand-header {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+
+        min-height: 10mm !important;
+        padding: 2mm !important;
+
+        background: #17324f !important;
+        color: white !important;
+    }
+
+    .brand-header img.brand-logo {
+        width: 20px !important;
+        height: 20px !important;
+        max-width: 20px !important;
+        max-height: 20px !important;
+        flex: 0 0 20px !important;
+        object-fit: contain !important;
+    }
+
+    .brand-company {
+        font-size: 15px !important;
+        line-height: 1.1 !important;
+    }
+
+    .brand-subtitle {
+        font-size: 8px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* TWO-COLUMN BODY */
+
+    .shipping-grid {
+        display: grid !important;
+        grid-template-columns: 55% 45% !important;
+
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+
+        border-bottom: 1px solid #17324f !important;
+    }
+
+    .shipping-column {
+        min-width: 0 !important;
+        padding: 0 1mm !important;
+    }
+
+    .shipping-column:first-child {
+        border-right: 1px solid #17324f !important;
+    }
+
+    /* SECTION HEADINGS */
+
+    .shipping-column .label-section {
+        margin: 0 !important;
+        padding: 1.5mm !important;
+
+        background: #245781 !important;
+        color: white !important;
+
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* INSTITUTION NAME */
+
+    .institution-name {
+        margin: 0 !important;
+        padding: 1.5mm 1mm !important;
+
+        font-size: 11px !important;
+        line-height: 1.15 !important;
+    }
+
+    /* COMPACT FIELD ROWS */
+
+    .shipping-column .label-row {
+        display: flex !important;
+        flex-direction: column !important;
+
+        gap: 1px !important;
+        padding: 1mm !important;
+        margin: 0 !important;
+
+        border-bottom: 1px solid #d8e2eb !important;
+    }
+
+    .shipping-column .label-row strong {
+        width: auto !important;
+
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+
+        color: #245781 !important;
+    }
+
+    .shipping-column .label-value {
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* SENDER SECTION */
+
+    .sender-section {
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sender-brand {
+        display: flex !important;
+        align-items: center !important;
+
+        gap: 5px !important;
+        min-height: 8mm !important;
+        padding: 1mm 2mm !important;
+
+        background: #245781 !important;
+        color: white !important;
+    }
+
+    .sender-brand img.sender-logo {
+        width: 18px !important;
+        height: 18px !important;
+        max-width: 18px !important;
+        max-height: 18px !important;
+        flex: 0 0 18px !important;
+        object-fit: contain !important;
+    }
+
+    .sender-from {
+        font-size: 7px !important;
+        line-height: 1 !important;
+    }
+
+    .sender-company {
+        font-size: 13px !important;
+        line-height: 1.1 !important;
+    }
+
+    .sender-section p {
+        margin: 1mm 2mm !important;
+        padding: 0 !important;
+
+        font-size: 7.5px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* HIDE SEPARATE STICKER TABLE */
+
+    #stickerLabel {
         display: none !important;
-    }
-
-    body.print-sticker #stickerLabel {
-        display: block !important;
-
-        page: stickerPage;
-
-        width: 150mm;
-        height: 100mm;
-
-        margin: 0;
-        padding: 3mm;
-
-        border: none;
-        overflow: hidden;
-    }
-
-    body.print-sticker .sticker-heading {
-        font-size: 12px;
-        padding: 4px;
-    }
-
-    body.print-sticker .sticker-heading img {
-        width: 20px;
-        height: 20px;
-    }
-
-    body.print-sticker .sticker-table {
-        width: 100%;
-        margin: 0;
-        table-layout: fixed;
-    }
-
-    body.print-sticker .sticker-table th,
-    body.print-sticker .sticker-table td {
-        font-size: 10px;
-        padding: 4px;
-        line-height: 1.2;
     }
 }
 
