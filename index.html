@@ -213,6 +213,83 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     overflow-wrap: anywhere;
 }
 
+/* ===== DELIVERY SECTION (SCREEN) ===== */
+.delivery-section {
+    border-bottom: 1px solid var(--navy);
+}
+
+.delivery-section .label-row {
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 11px;
+}
+
+.delivery-section .label-row strong {
+    width: auto;
+    font-size: 9px;
+    color: var(--blue);
+}
+
+.delivery-section .label-value {
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.delivery-section .delivery-inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 22px;
+}
+
+.delivery-inline .inline-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* ===== DELIVERY SECTION (PRINT) ===== */
+.delivery-section {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--navy) !important;
+}
+
+.delivery-section .label-row {
+    gap: 1px !important;
+    padding: 1mm !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.delivery-section .label-row strong {
+    font-size: 10px !important;
+    font-weight: bold !important;
+    line-height: 1.1 !important;
+}
+
+.delivery-section .label-value {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+}
+
+.delivery-section .delivery-inline {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 1mm 6mm !important;
+    border-bottom: none !important;
+}
+
+.delivery-inline .inline-item {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 2mm !important;
+}
+    
 /* Sender */
 .sender-section { padding-bottom: 5px; }
 .sender-section .label-section { margin-top: 0; }
@@ -655,26 +732,6 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
                 <strong>DEPARTMENT</strong>
                 <span class="label-value" id="lDepartment"></span>
             </div>
-
-            <div class="label-row">
-                <strong>ADDRESS</strong>
-                <span class="label-value" id="lAddress"></span>
-            </div>
-
-            <div class="label-row">
-                <strong>STATE / PIN</strong>
-                <span class="label-value" id="lState"></span>
-            </div>
-
-            <div class="label-row">
-                <strong>LANDLINE</strong>
-                <span class="label-value" id="lLandline"></span>
-            </div>
-
-            <div class="label-row">
-                <strong>PHONE</strong>
-                <span class="label-value" id="lPhone"></span>
-            </div>
         </div>
 
         <!-- RIGHT: SHIPMENT DETAILS -->
@@ -704,6 +761,33 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
             <div class="label-row">
                 <strong>ITEM</strong>
                 <span class="label-value" id="lItem"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FULL-WIDTH DELIVERY DETAILS (BELOW THE GRID) -->
+    <div class="delivery-section">
+
+        <div class="label-row">
+            <strong>ADDRESS</strong>
+            <span class="label-value" id="lAddress"></span>
+        </div>
+
+        <div class="label-row delivery-inline">
+            <div class="inline-item">
+                <strong>STATE / PIN</strong>
+                <span class="label-value" id="lState"></span>
+            </div>
+
+            <div class="inline-item">
+                <strong>LANDLINE</strong>
+                <span class="label-value" id="lLandline"></span>
+            </div>
+
+            <div class="inline-item">
+                <strong>PHONE</strong>
+                <span class="label-value" id="lPhone"></span>
             </div>
         </div>
 
