@@ -185,10 +185,13 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 .brand-company { font-size: 21px; font-weight: 800; line-height: 1.1; }
 .brand-subtitle { font-size: 10px; font-weight: 600; letter-spacing: .5px; }
 
+/* TWO-COLUMN LABEL */
+
 .shipping-grid {
     display: grid;
     grid-template-columns: 55% 45%;
-    border-bottom: 1px solid var(--navy);
+    width: 100%;
+    align-items: stretch;
 }
 
 .shipping-column { min-width: 0; padding: 0 8px 10px; }
@@ -214,7 +217,8 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 }
 
 /* ===== KIND ATTN + DEPARTMENT SIDE BY SIDE (SCREEN) ===== */
-.ship-to-pair {
+.ship-to-pair,
+.shipment-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 8px;
@@ -230,6 +234,23 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     grid-template-columns: 1fr 1fr;
     gap: 0 8px;
 }
+
+/* RIGHT-SIDE ADDRESS */
+
+.address-column {
+    min-width: 0;
+    padding: 8px;
+}
+
+.address-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.address-meta-grid {
+    display: grid;
     
 /* ===== DELIVERY SECTION (SCREEN) ===== */
 .delivery-section {
@@ -778,120 +799,262 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 
 </section>
 
-<!-- SHIPPING LABEL -->
+<!-- =====================================================
+     SHIPPING LABEL
+     ISTOS MEDICAL | 150mm x 100mm LANDSCAPE
+===================================================== -->
+
 <section id="labelPage" class="page">
-<div class="card">
 
-<h2>Shipping Label Preview</h2>
+    <div class="card">
 
-<div class="label-preview">
+        <h2>Shipping Label Preview</h2>
 
-    <div class="shipping-grid">
+        <!-- PRINTABLE LABEL -->
 
-        <!-- LEFT: SHIP TO -->
-        <div class="shipping-column">
-            <div class="label-section">SHIP TO</div>
+        <div class="label-preview" id="shippingLabel">
 
-            <h2 class="institution-name" id="lInstitution"></h2>
+            <!-- TWO-COLUMN GRID -->
 
-            <div class="ship-to-pair">
+            <div class="shipping-grid">
 
-                <div class="label-row">
-                    <strong>KIND ATTN</strong>
-                    <span class="label-value" id="lContact"></span>
+                <!-- =====================================
+                     LEFT COLUMN: SHIP TO + SHIPMENT
+                ====================================== -->
+
+                <div class="shipping-column">
+
+                    <!-- SHIP TO -->
+
+                    <div class="label-section">
+                        SHIP TO
+                    </div>
+
+                    <h2
+                        class="institution-name"
+                        id="lInstitution">
+                    </h2>
+
+                    <!-- CONTACT + DEPARTMENT -->
+
+                    <div class="ship-to-pair">
+
+                        <div class="label-row">
+                            <strong>KIND ATTN</strong>
+                            <span
+                                class="label-value"
+                                id="lContact">
+                            </span>
+                        </div>
+
+                        <div class="label-row">
+                            <strong>DEPARTMENT</strong>
+                            <span
+                                class="label-value"
+                                id="lDepartment">
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- SHIPMENT DETAILS -->
+
+                    <div class="label-section">
+                        SHIPMENT DETAILS
+                    </div>
+
+                    <!-- DISPATCH DATE + BOXES -->
+
+                    <div class="shipment-pair">
+
+                        <div class="label-row">
+                            <strong>DISPATCH DATE</strong>
+                            <span
+                                class="label-value"
+                                id="lDate">
+                            </span>
+                        </div>
+
+                        <div class="label-row">
+                            <strong>BOXES</strong>
+                            <span
+                                class="label-value"
+                                id="lBoxes">
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- SHIPPING METHOD + RECEIVER PO -->
+
+                    <div class="shipment-pair">
+
+                        <div class="label-row">
+                            <strong>SHIP THROUGH</strong>
+                            <span
+                                class="label-value"
+                                id="lShipping">
+                            </span>
+                        </div>
+
+                        <div class="label-row">
+                            <strong>RECEIVER PO</strong>
+                            <span
+                                class="label-value"
+                                id="lPO">
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- ITEM DESCRIPTION -->
+
+                    <div class="label-row">
+                        <strong>ITEM</strong>
+                        <span
+                            class="label-value"
+                            id="lItem">
+                        </span>
+                    </div>
+
                 </div>
+                <!-- END LEFT COLUMN -->
 
-                <div class="label-row">
-                    <strong>DEPARTMENT</strong>
-                    <span class="label-value" id="lDepartment"></span>
+
+                <!-- =====================================
+                     RIGHT COLUMN: DELIVERY ADDRESS
+                ====================================== -->
+
+                <div class="shipping-column address-column">
+
+                    <!-- ADDRESS -->
+
+                    <div class="address-block">
+
+                        <strong>ADDRESS</strong>
+
+                        <span
+                            class="label-value"
+                            id="lAddress">
+                        </span>
+
+                    </div>
+
+                    <!-- STATE / PIN + CONTACT NUMBERS -->
+
+                    <div class="address-meta-grid">
+
+                        <div class="address-meta-item">
+
+                            <strong>STATE / PIN</strong>
+
+                            <span
+                                class="label-value"
+                                id="lState">
+                            </span>
+
+                        </div>
+
+                        <div class="address-meta-item">
+
+                            <strong>LANDLINE</strong>
+
+                            <span
+                                class="label-value"
+                                id="lLandline">
+                            </span>
+
+                        </div>
+
+                        <div class="address-meta-item">
+
+                            <strong>PHONE</strong>
+
+                            <span
+                                class="label-value"
+                                id="lPhone">
+                            </span>
+
+                        </div>
+
+                    </div>
+
                 </div>
+                <!-- END RIGHT COLUMN -->
 
             </div>
+            <!-- END SHIPPING GRID -->
 
-        <!-- RIGHT: SHIPMENT DETAILS -->
-        <div class="shipping-column">
-            <div class="label-section">SHIPMENT DETAILS</div>
 
-            <div class="shipment-pair">
-                <div class="label-row">
-                    <strong>DISPATCH DATE</strong>
-                    <span class="label-value" id="lDate"></span>
+            <!-- =========================================
+                 FULL-WIDTH SENDER SECTION
+            ========================================== -->
+
+            <div class="sender-section">
+
+                <!-- SENDER BRAND -->
+
+                <div class="label-section sender-brand">
+
+                    <img
+                        src="istos-logo.png"
+                        alt="ISTOS Medical Logo"
+                        class="sender-logo">
+
+                    <div class="sender-brand-text">
+
+                        <span class="sender-from">
+                            FROM
+                        </span>
+
+                        <span class="sender-company">
+                            ISTOS MEDICAL PVT. LTD.
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <div class="label-row">
-                    <strong>BOXES</strong>
-                    <span class="label-value" id="lBoxes"></span>
-                </div>
+                <!-- SENDER ADDRESS -->
+
+                <p
+                    class="sender-line"
+                    id="lSender">
+                </p>
+
+                <!-- SENDER CONTACT DETAILS -->
+
+                <p
+                    class="sender-line"
+                    id="lSenderPhone">
+                </p>
+
             </div>
+            <!-- END SENDER SECTION -->
 
-            <div class="shipment-pair">
-                <div class="label-row">
-                    <strong>SHIP THROUGH</strong>
-                    <span class="label-value" id="lShipping"></span>
-                </div>
-
-                <div class="label-row">
-                    <strong>RECEIVER PO</strong>
-                    <span class="label-value" id="lPO"></span>
-                </div>
-            </div>
-
-            <div class="label-row">
-                <strong>ITEM</strong>
-                <span class="label-value" id="lItem"></span>
-            </div>
         </div>
+        <!-- END PRINTABLE LABEL -->
 
-    <!-- FULL-WIDTH DELIVERY DETAILS (BELOW THE GRID) -->
-    <div class="delivery-section">
 
-        <div class="label-row">
-            <strong>ADDRESS</strong>
-            <span class="label-value" id="lAddress"></span>
-        </div>
+        <!-- PRINT BUTTON: OUTSIDE LABEL -->
 
-        <div class="label-row delivery-inline">
-            <div class="inline-item">
-                <strong>STATE / PIN</strong>
-                <span class="label-value" id="lState"></span>
-            </div>
+        <div class="actions no-print">
 
-            <div class="inline-item">
-                <strong>LANDLINE</strong>
-                <span class="label-value" id="lLandline"></span>
-            </div>
+            <button
+                type="button"
+                class="btn primary"
+                id="printButton">
 
-            <div class="inline-item">
-                <strong>PHONE</strong>
-                <span class="label-value" id="lPhone"></span>
-            </div>
+                Print Shipping Label
+
+            </button>
+
         </div>
 
     </div>
 
-    <!-- SENDER -->
-    <div class="sender-section">
-        <div class="label-section sender-brand">
-            <img src="istos-logo.png" alt="ISTOS Medical Logo" class="sender-logo">
-            <div class="sender-brand-text">
-                <span class="sender-from">FROM</span>
-                <span class="sender-company">ISTOS MEDICAL PVT. LTD.</span>
-            </div>
-        </div>
-
-        <p class="sender-line" id="lSender"></p>
-        <p class="sender-line" id="lSenderPhone"></p>
-    </div>
-
-</div>
-
-<div class="actions no-print">
-    <button type="button" class="btn primary" id="printButton">Print Shipping Label</button>
-</div>
-
-</div>
 </section>
-
+    
 <!-- DISPATCH HISTORY -->
 <section id="historyPage" class="page">
 <div class="card">
