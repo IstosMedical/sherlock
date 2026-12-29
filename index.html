@@ -213,6 +213,18 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     overflow-wrap: anywhere;
 }
 
+/* ===== KIND ATTN + DEPARTMENT SIDE BY SIDE (SCREEN) ===== */
+.ship-to-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+}
+
+.ship-to-pair .label-value {
+    font-weight: bold;
+}
+
+
 /* ===== DELIVERY SECTION (SCREEN) ===== */
 .delivery-section {
     border-bottom: 1px solid var(--navy);
@@ -342,6 +354,17 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     .sender-company { font-size: 15px; }
 }
 
+        /* KIND ATTN + DEPARTMENT SIDE BY SIDE (PRINT) */
+    .ship-to-pair {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0 2mm !important;
+    }
+
+    .ship-to-pair .label-value {
+        font-weight: bold !important;
+    }
+    
 /* ========== 11. PRINT: 150 x 100 MM LANDSCAPE ========== */
 @page { size: 150mm 100mm; margin: 0; }
 
@@ -715,16 +738,19 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 
             <h2 class="institution-name" id="lInstitution"></h2>
 
-            <div class="label-row">
-                <strong>KIND ATTN</strong>
-                <span class="label-value" id="lContact"></span>
-            </div>
+            <div class="ship-to-pair">
 
-            <div class="label-row">
-                <strong>DEPARTMENT</strong>
-                <span class="label-value" id="lDepartment"></span>
+                <div class="label-row">
+                    <strong>KIND ATTN</strong>
+                    <span class="label-value" id="lContact"></span>
+                </div>
+
+                <div class="label-row">
+                    <strong>DEPARTMENT</strong>
+                    <span class="label-value" id="lDepartment"></span>
+                </div>
+
             </div>
-        </div>
 
         <!-- RIGHT: SHIPMENT DETAILS -->
         <div class="shipping-column">
