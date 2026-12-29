@@ -224,7 +224,13 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     font-weight: bold;
 }
 
-
+/* ===== SHIPMENT DETAILS: PAIRED ROWS (SCREEN) ===== */
+.shipment-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+}
+    
 /* ===== DELIVERY SECTION (SCREEN) ===== */
 .delivery-section {
     border-bottom: 1px solid var(--navy);
@@ -369,6 +375,13 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 
     .ship-to-pair .label-value {
         font-weight: bold !important;
+    }
+
+      /* SHIPMENT DETAILS: PAIRED ROWS (PRINT) */
+    .shipment-pair {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0 2mm !important;
     }
     
 /* ========== 11. PRINT: 150 x 100 MM LANDSCAPE ========== */
@@ -770,24 +783,28 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
         <div class="shipping-column">
             <div class="label-section">SHIPMENT DETAILS</div>
 
-            <div class="label-row">
-                <strong>DISPATCH DATE</strong>
-                <span class="label-value" id="lDate"></span>
+            <div class="shipment-pair">
+                <div class="label-row">
+                    <strong>DISPATCH DATE</strong>
+                    <span class="label-value" id="lDate"></span>
+                </div>
+
+                <div class="label-row">
+                    <strong>BOXES</strong>
+                    <span class="label-value" id="lBoxes"></span>
+                </div>
             </div>
 
-            <div class="label-row">
-                <strong>BOXES</strong>
-                <span class="label-value" id="lBoxes"></span>
-            </div>
+            <div class="shipment-pair">
+                <div class="label-row">
+                    <strong>SHIP THROUGH</strong>
+                    <span class="label-value" id="lShipping"></span>
+                </div>
 
-            <div class="label-row">
-                <strong>SHIP THROUGH</strong>
-                <span class="label-value" id="lShipping"></span>
-            </div>
-
-            <div class="label-row">
-                <strong>RECEIVER PO</strong>
-                <span class="label-value" id="lPO"></span>
+                <div class="label-row">
+                    <strong>RECEIVER PO</strong>
+                    <span class="label-value" id="lPO"></span>
+                </div>
             </div>
 
             <div class="label-row">
@@ -795,8 +812,6 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
                 <span class="label-value" id="lItem"></span>
             </div>
         </div>
-
-    </div>
 
     <!-- FULL-WIDTH DELIVERY DETAILS (BELOW THE GRID) -->
     <div class="delivery-section">
