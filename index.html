@@ -833,6 +833,17 @@ footer {
         overflow-wrap: anywhere !important;
     }
 }
+
+@media print {
+    .label-preview::before {
+        content: "|0  |5  |10  |15  |20 mm";
+        display: block;
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-bottom: 1mm;
+    }
+}
+   
 </style>
 </head>
 
