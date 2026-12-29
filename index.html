@@ -7,6 +7,11 @@
 <title>ISTOS Medical | Dispatch Management System</title>
 
 <style>
+
+/* =========================================================
+   1. THEME VARIABLES
+========================================================= */
+
 :root {
     --navy: #17324f;
     --blue: #245781;
@@ -14,7 +19,13 @@
     --green: #198754;
     --border: #d8e2eb;
     --text: #263747;
+    --danger: #c0392b;
 }
+
+
+/* =========================================================
+   2. GLOBAL STYLES
+========================================================= */
 
 * {
     box-sizing: border-box;
@@ -22,10 +33,15 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: #f4f7fb;
     color: var(--text);
 }
+
+
+/* =========================================================
+   3. APPLICATION HEADER
+========================================================= */
 
 header {
     background: var(--navy);
@@ -43,6 +59,11 @@ header p {
     font-size: 13px;
     color: #d7e5f1;
 }
+
+
+/* =========================================================
+   4. NAVIGATION
+========================================================= */
 
 nav {
     display: flex;
@@ -68,6 +89,11 @@ nav button:hover {
     background: var(--blue);
     color: white;
 }
+
+
+/* =========================================================
+   5. MAIN CONTENT
+========================================================= */
 
 main {
     max-width: 1250px;
@@ -106,6 +132,11 @@ main {
     border-radius: 5px;
     font-weight: bold;
 }
+
+
+/* =========================================================
+   6. FORM GRID
+========================================================= */
 
 .grid {
     display: grid;
@@ -157,6 +188,11 @@ textarea {
     resize: vertical;
 }
 
+
+/* =========================================================
+   7. BUTTONS
+========================================================= */
+
 .actions {
     display: flex;
     gap: 10px;
@@ -188,9 +224,20 @@ textarea {
 }
 
 .danger {
-    background: #c0392b;
+    background: var(--danger);
     color: white;
 }
+
+.small-btn {
+    padding: 7px 10px;
+    margin: 2px;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   8. DATA TABLES
+========================================================= */
 
 .table-wrap {
     overflow-x: auto;
@@ -216,11 +263,10 @@ td {
     font-size: 13px;
 }
 
-.small-btn {
-    padding: 7px 10px;
-    margin: 2px;
-    font-size: 12px;
-}
+
+/* =========================================================
+   9. NOTICES AND FOOTER
+========================================================= */
 
 .notice {
     padding: 12px;
@@ -230,35 +276,48 @@ td {
     font-size: 13px;
 }
 
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #667788;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   10. STANDARD SHIPPING LABEL
+========================================================= */
+
 .label-preview {
     max-width: 800px;
     margin: auto;
     background: white;
-    padding: 25px;
+    padding: 15px;
     border: 2px solid var(--navy);
 }
 
 .label-header {
     background: var(--navy);
     color: white;
-    padding: 15px;
-    font-size: 20px;
+    padding: 10px 12px;
+    font-size: 18px;
     font-weight: bold;
 }
 
 .label-section {
     background: var(--blue);
     color: white;
-    padding: 10px;
-    margin-top: 18px;
+    padding: 9px;
+    margin-top: 12px;
     font-weight: bold;
+    font-size: 12px;
 }
 
 .label-row {
     display: flex;
-    border-bottom: 1px solid var(--border);
-    padding: 10px;
     gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
 }
 
 .label-row strong {
@@ -271,14 +330,226 @@ td {
     overflow-wrap: anywhere;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #667788;
-    font-size: 12px;
+
+/* =========================================================
+   11. TWO-COLUMN SHIPPING LABEL
+========================================================= */
+
+.shipping-grid {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    border-bottom: 1px solid var(--navy);
 }
 
-@media(max-width: 700px) {
+.shipping-column {
+    min-width: 0;
+    padding: 0 8px 10px;
+}
+
+.shipping-column:first-child {
+    border-right: 1px solid var(--navy);
+}
+
+.shipping-column .label-section {
+    margin-top: 0;
+    padding: 9px;
+}
+
+.shipping-column .label-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 11px;
+}
+
+.shipping-column .label-row strong {
+    width: auto;
+    font-size: 9px;
+    color: var(--blue);
+}
+
+.shipping-column .label-value {
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.institution-name {
+    font-size: 15px;
+    padding: 8px 5px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   12. ISTOS BRAND HEADER
+========================================================= */
+
+.brand-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 45px;
+    background: var(--navy);
+    color: white;
+}
+
+.brand-header img.brand-logo {
+    display: block;
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+    flex: 0 0 24px;
+}
+
+.brand-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.brand-company {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   13. ISTOS SENDER SECTION
+========================================================= */
+
+.sender-section {
+    padding-bottom: 5px;
+}
+
+.sender-section .label-section {
+    margin-top: 0;
+}
+
+.sender-section p {
+    margin: 8px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.sender-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 7px 10px;
+    min-height: 40px;
+    background: var(--blue);
+    color: white;
+}
+
+.sender-brand img.sender-logo {
+    display: block;
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+    flex: 0 0 24px;
+}
+
+.sender-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.sender-from {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.sender-company {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+
+/* =========================================================
+   14. STICKER LABEL - 150 MM X 100 MM
+========================================================= */
+
+.sticker-label {
+    display: none;
+    width: 150mm;
+    min-height: 100mm;
+    background: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+.sticker-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    border: 1px solid black;
+    border-bottom: none;
+    font-size: 14px;
+}
+
+.sticker-heading img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sticker-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.sticker-table th,
+.sticker-table td {
+    border: 1px solid black;
+    padding: 5px;
+    font-size: 10px;
+    line-height: 1.25;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    color: black;
+    background: white;
+}
+
+.sticker-table th {
+    width: 20%;
+    font-weight: bold;
+    text-align: left;
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN
+========================================================= */
+
+@media screen and (max-width: 700px) {
+
     .grid {
         grid-template-columns: 1fr;
     }
@@ -300,7 +571,53 @@ footer {
     }
 }
 
+@media screen and (max-width: 600px) {
+
+    .shipping-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shipping-column:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--navy);
+    }
+
+    .brand-company {
+        font-size: 17px;
+    }
+
+    .sender-company {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================================
+   16. PRINT PAGE CONFIGURATION
+========================================================= */
+
+@page {
+    size: A5 portrait;
+    margin: 6mm;
+}
+
+@page stickerPage {
+    size: 150mm 100mm;
+    margin: 0;
+}
+
+
+/* =========================================================
+   17. COMMON PRINT STYLES
+========================================================= */
+
 @media print {
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
     header,
     nav,
     footer,
@@ -310,6 +627,7 @@ footer {
     }
 
     body {
+        margin: 0;
         background: white;
     }
 
@@ -328,296 +646,154 @@ footer {
     }
 
     .card {
-        padding: 0;
-        box-shadow: none;
         margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .card > h2 {
         display: none;
     }
-
-    .label-preview {
-        border: 2px solid black;
-        max-width: none;
-    }
-
-@page {
-    size: A5 portrait;
-    margin: 6mm;
 }
+
+
+/* =========================================================
+   18. A5 SHIPPING LABEL PRINTING
+========================================================= */
 
 @media print {
 
-    .label-preview {
-        width: 100%;
-        max-width: 100%;
-        padding: 10px;
-        border: 1px solid #000;
-        font-size: 11px;
-    }
-
-    .label-header {
-        font-size: 15px;
-        padding: 10px;
-    }
-
-    .label-section {
-        font-size: 11px;
-        padding: 7px;
-        margin-top: 10px;
-    }
-
-    .label-row {
-        padding: 6px;
-        font-size: 11px;
-    }
-
-    .label-row strong {
-        width: 110px;
-    }
-
-    .label-preview h2 {
-        font-size: 15px;
-        margin: 10px 0;
-    }
-
-    .label-preview p {
-        font-size: 11px;
-        line-height: 1.4;
-    }
-}
-
-/* TWO-COLUMN SHIPPING LABEL */
-
-.shipping-grid {
-    display: grid;
-    grid-template-columns: 55% 45%;
-    border-bottom: 1px solid #17324f;
-}
-
-.shipping-column {
-    min-width: 0;
-    padding: 0 8px 10px;
-}
-
-.shipping-column:first-child {
-    border-right: 1px solid #17324f;
-}
-
-.shipping-column .label-section {
-    margin-top: 0;
-    font-size: 12px;
-    padding: 9px;
-}
-
-.shipping-column .label-row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 7px 5px;
-    font-size: 11px;
-}
-
-.shipping-column .label-row strong {
-    width: auto;
-    font-size: 9px;
-    color: #245781;
-}
-
-.shipping-column .label-value {
-    font-size: 11px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-
-.institution-name {
-    font-size: 14px;
-    padding: 8px 5px;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.sender-section {
-    padding-bottom: 5px;
-}
-
-.sender-section .label-section {
-    margin-top: 0;
-}
-
-.sender-section p {
-    margin: 8px 10px;
-    font-size: 11px;
-    line-height: 1.4;
-}
-
-/* A5 PRINT SETTINGS */
-
-@media print {
-
-    @page {
-        size: A5 portrait;
-        margin: 6mm;
-    }
-
-    .label-preview {
+    body:not(.print-sticker) .label-preview {
         width: 100%;
         max-width: 100%;
         padding: 8px;
         border: 1px solid black;
+        font-size: 11px;
     }
 
-    .label-header {
-        font-size: 14px;
-        padding: 9px;
+    body:not(.print-sticker) .label-header {
+        background: var(--navy) !important;
+        color: white !important;
+        padding: 8px 10px;
     }
 
-    .shipping-grid {
-        display: grid !important;
-        grid-template-columns: 55% 45% !important;
+    body:not(.print-sticker) .label-section {
+        background: var(--blue) !important;
+        color: white !important;
+        padding: 7px;
+        font-size: 11px;
     }
 
-    .shipping-column {
+    body:not(.print-sticker) .shipping-grid {
+        display: grid;
+        grid-template-columns: 55% 45%;
+    }
+
+    body:not(.print-sticker) .shipping-column {
         padding: 0 5px 8px;
     }
 
-    .shipping-column .label-row {
+    body:not(.print-sticker) .shipping-column .label-row {
         padding: 5px 3px;
     }
 
-    .shipping-column .label-value {
+    body:not(.print-sticker) .shipping-column .label-value {
         font-size: 10px;
     }
 
-    .institution-name {
+    body:not(.print-sticker) .institution-name {
         font-size: 12px;
     }
 
-    .sender-section p {
+    body:not(.print-sticker) .brand-header {
+        padding: 7px 10px;
+        background: var(--navy) !important;
+        color: white !important;
+    }
+
+    body:not(.print-sticker) .brand-company {
+        font-size: 19px;
+    }
+
+    body:not(.print-sticker) .brand-subtitle {
+        font-size: 9px;
+    }
+
+    body:not(.print-sticker) .sender-brand {
+        padding: 6px 10px;
+        background: var(--blue) !important;
+        color: white !important;
+    }
+
+    body:not(.print-sticker) .sender-company {
+        font-size: 16px;
+    }
+
+    body:not(.print-sticker) .sender-section p {
         font-size: 10px;
     }
-}
 
-/* MOBILE SCREEN */
-
-@media screen and (max-width: 600px) {
-
-    .shipping-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .shipping-column:first-child {
-        border-right: none;
-        border-bottom: 1px solid #17324f;
+    body:not(.print-sticker) .sticker-label {
+        display: none !important;
     }
 }
 
-/* FORCE BACKGROUND COLORS DURING PRINTING */
+
+/* =========================================================
+   19. 150 MM X 100 MM STICKER PRINTING
+========================================================= */
 
 @media print {
 
-    * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+    body.print-sticker #labelPage {
+        display: block !important;
     }
 
-    .label-header {
-        background-color: #17324f !important;
-        color: #ffffff !important;
+    body.print-sticker .label-preview {
+        display: none !important;
     }
 
-    .label-section {
-        background-color: #245781 !important;
-        color: #ffffff !important;
+    body.print-sticker #stickerLabel {
+        display: block !important;
+
+        page: stickerPage;
+
+        width: 150mm;
+        height: 100mm;
+
+        margin: 0;
+        padding: 3mm;
+
+        border: none;
+        overflow: hidden;
     }
 
-    .shipping-column .label-section {
-        background-color: #245781 !important;
-        color: #ffffff !important;
+    body.print-sticker .sticker-heading {
+        font-size: 12px;
+        padding: 4px;
     }
 
-    .sender-section .label-section {
-        background-color: #245781 !important;
-        color: #ffffff !important;
+    body.print-sticker .sticker-heading img {
+        width: 20px;
+        height: 20px;
+    }
+
+    body.print-sticker .sticker-table {
+        width: 100%;
+        margin: 0;
+        table-layout: fixed;
+    }
+
+    body.print-sticker .sticker-table th,
+    body.print-sticker .sticker-table td {
+        font-size: 10px;
+        padding: 4px;
+        line-height: 1.2;
     }
 }
 
-/* COMPACT ISTOS LOGO - FAVICON SIZE */
-
-.brand-header,
-.sender-brand {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 8px !important;
-}
-
-/* TOP LOGO */
-
-.brand-header img.brand-logo {
-    display: block !important;
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    object-fit: contain !important;
-    flex: 0 0 24px !important;
-}
-
-/* BOTTOM LOGO */
-
-.sender-brand img.sender-logo {
-    display: block !important;
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    object-fit: contain !important;
-    flex: 0 0 24px !important;
-}
-
-/* COMPANY NAME ALIGNMENT */
-
-.brand-heading,
-.sender-brand-text {
-    flex: 1;
-    min-width: 0;
-}
-
-/* COMPACT HEADER HEIGHT */
-
-.brand-header {
-    padding: 8px 12px !important;
-    min-height: 45px;
-}
-
-.sender-brand {
-    padding: 7px 10px !important;
-    min-height: 40px;
-}
-
-/* PRINT SETTINGS */
-
-@media print {
-
-    .brand-header img.brand-logo,
-    .sender-brand img.sender-logo {
-        width: 24px !important;
-        height: 24px !important;
-        max-width: 24px !important;
-        max-height: 24px !important;
-    }
-
-    .brand-header {
-        padding: 7px 10px !important;
-    }
-
-    .sender-brand {
-        padding: 6px 10px !important;
-    }
-}
 </style>
 </head>
 
