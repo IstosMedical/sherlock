@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ISTOS Medical | Dispatch Management System</title>
+
+<style>
+:root {
+    --navy: #17324f;
+    --blue: #245781;
+    --light: #edf3f8;
+    --green: #198754;
+    --border: #d8e2eb;
+    --text: #263747;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: var(--text);
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #d7e5f1;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 15px 25px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+nav button {
+    padding: 12px 20px;
+    background: var(--light);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button.active,
+nav button:hover {
+    background: var(--blue);
+    color: white;
+}
+
+main {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px #0000000b;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--navy);
+    border-bottom: 2px solid var(--light);
+    padding-bottom: 12px;
+}
+
+.section-title {
+    background: var(--blue);
+    color: white;
+    padding: 11px 15px;
+    margin: 25px 0 18px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #a9c9e6;
+}
+
+input[readonly],
+textarea[readonly] {
+    background: #e8f5ed;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.success {
+    background: var(--green);
+    color: white;
+}
+
+.secondary {
+    background: #e8eef4;
+    color: var(--navy);
+}
+
+.danger {
+    background: #c0392b;
+    color: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.small-btn {
+    padding: 7px 10px;
+    margin: 2px;
+    font-size: 12px;
+}
+
+.notice {
+    padding: 12px;
+    background: #fff5db;
+    border-left: 4px solid #d6a232;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.label-preview {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border: 2px solid var(--navy);
+}
+
+.label-header {
+    background: var(--navy);
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.label-section {
+    background: var(--blue);
+    color: white;
+    padding: 10px;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.label-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 10px;
+    gap: 10px;
+}
+
+.label-row strong {
+    width: 145px;
+    flex-shrink: 0;
+}
+
+.label-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #667788;
+    font-size: 12px;
+}
+
+@media(max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .label-row {
+        flex-direction: column;
+    }
+
+    .label-row strong {
+        width: auto;
+    }
+}
+
+@media print {
+    header,
+    nav,
+    footer,
+    .no-print,
+    .actions {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    main {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+
+    .page {
+        display: none !important;
+    }
+
+    #labelPage {
+        display: block !important;
+    }
+
+    .card {
+        padding: 0;
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .card > h2 {
+        display: none;
+    }
+
+    .label-preview {
+        border: 2px solid black;
+        max-width: none;
+    }
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ISTOS MEDICAL PVT. LTD.</h1>
+    <p>Inward & Outward Dispatch Management System</p>
+</header>
+
+<nav>
+    <button class="active" data-page="dispatchPage">
+        Dispatch Form
+    </button>
+
+    <button data-page="customerPage">
+        Customer Master
+    </button>
+
+    <button data-page="labelPage">
+        Shipping Label
+    </button>
+
+    <button data-page="historyPage">
+        Dispatch History
+    </button>
+</nav>
+
+<main>
+
+<!-- DISPATCH FORM -->
+
+<section id="dispatchPage" class="page active">
+
+<div class="card">
+
+<h2>Dispatch Entry Form</h2>
+
+<form id="dispatchForm">
+
+<div class="section-title">SHIPMENT DETAILS</div>
+
+<div class="grid">
+
+<div class="field">
+<label for="dispatchDate">Dispatch Date</label>
+<input type="date" id="dispatchDate" required>
+</div>
+
+<div class="field">
+<label for="boxes">Number of Boxes</label>
+<input type="number" id="boxes" min="1" required>
+</div>
+
+<div class="field">
+<label for="shipThrough">Ship Through</label>
+<select id="shipThrough" required>
+<option value="">Select Shipping Method</option>
+<option>DTDC AIR</option>
+<option>DTDC SURFACE</option>
+<option>BLUE DART</option>
+<option>DHL</option>
+<option>FEDEX</option>
+<option>INDIA POST</option>
+<option>HAND DELIVERY</option>
+<option>OTHER</option>
+</select>
+</div>
+
+<div class="field">
+<label for="receiverPO">Receiver PO Number</label>
+<input type="text" id="receiverPO">
+</div>
+
+<div class="field full">
+<label for="itemDescription">Item Description</label>
+<textarea id="itemDescription" required></textarea>
+</div>
+
+</div>
+
+<div class="section-title">
+CONSIGNEE / DELIVERY ADDRESS
+</div>
+
+<div class="grid">
+
+<div class="field">
+<label for="institution">Institution</label>
+<select id="institution" required>
+<option value="">Select Institution</option>
+</select>
+</div>
+
+<div class="field">
+<label for="contact">Contact Name</label>
+<select id="contact" required>
+<option value="">Select Contact</option>
+</select>
+</div>
+
+<div class="field">
+<label for="contactTitle">Kind Attention Title</label>
+<select id="contactTitle">
+<option>Mr.</option>
+<option>Ms.</option>
+<option>Mrs.</option>
+<option>Dr.</option>
+<option>Prof.</option>
+<option>M/s.</option>
+</select>
+</div>
+
+<div class="field">
+<label for="department">Department</label>
+<select id="department">
+<option value="">Select Department</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="address">Address</label>
+<textarea id="address" readonly></textarea>
+</div>
+
+<div class="field">
+<label for="state">State</label>
+<input id="state" readonly>
+</div>
+
+<div class="field">
+<label for="pincode">Pincode</label>
+<input id="pincode" readonly>
+</div>
+
+<div class="field">
+<label for="landline">Landline</label>
+<input id="landline" readonly>
+</div>
+
+<div class="field">
+<label for="phone">Phone</label>
+<input id="phone" readonly>
+</div>
+
+</div>
+
+<div class="section-title">
+FROM | ISTOS MEDICAL PVT. LTD.
+</div>
+
+<div class="grid">
+
+<div class="field full">
+<label>Sender Address</label>
+<textarea readonly id="senderAddress"></textarea>
+</div>
+
+<div class="field">
+<label>Office Phone</label>
+<input id="officePhone" readonly>
+</div>
+
+<div class="field">
+<label>Mobile</label>
+<input id="officeMobile" readonly>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button type="submit" class="btn success">
+Save Dispatch
+</button>
+
+<button type="button" class="btn primary" id="previewButton">
+Preview Shipping Label
+</button>
+
+<button type="button" class="btn secondary" id="clearButton">
+Clear Form
+</button>
+
+</div>
+
+</form>
+</div>
+</section>
+
+<!-- CUSTOMER MASTER -->
+
+<section id="customerPage" class="page">
+
+<div class="card">
+
+<h2>Customer Master</h2>
+
+<p>
+Add and maintain institution and contact information.
+</p>
+
+<form id="customerForm">
+
+<input type="hidden" id="editCustomerId">
+
+<div class="grid">
+
+<div class="field">
+<label for="cInstitution">Institution Name</label>
+<input id="cInstitution" required>
+</div>
+
+<div class="field">
+<label for="cContact">Contact Name</label>
+<input id="cContact" required>
+</div>
+
+<div class="field">
+<label for="cDepartment">Department</label>
+<input id="cDepartment">
+</div>
+
+<div class="field">
+<label for="cState">State</label>
+<input id="cState">
+</div>
+
+<div class="field full">
+<label for="cAddress">Address</label>
+<textarea id="cAddress"></textarea>
+</div>
+
+<div class="field">
+<label for="cPincode">Pincode</label>
+<input id="cPincode">
+</div>
+
+<div class="field">
+<label for="cLandline">Landline</label>
+<input id="cLandline">
+</div>
+
+<div class="field">
+<label for="cPhone">Phone</label>
+<input id="cPhone">
+</div>
+
+</div>
+
+<div class="actions">
+
+<button type="submit" class="btn success">
+Save Customer
+</button>
+
+<button type="button" class="btn secondary" id="resetCustomerButton">
+Clear
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Customer Records</h2>
+
+<input
+type="search"
+id="customerSearch"
+placeholder="Search institution or contact..."
+>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Institution</th>
+<th>Contact</th>
+<th>Department</th>
+<th>State</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="customerTable"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- SHIPPING LABEL -->
+
+<section id="labelPage" class="page">
+
+<div class="card">
+
+<h2>Shipping Label Preview</h2>
+
+<div class="label-preview" id="shippingLabel">
+
+<div class="label-header">
+ISTOS MEDICAL | DISPATCH SHIPPING LABEL
+</div>
+
+<div class="label-section">
+SHIP TO
+</div>
+
+<h2 id="lInstitution"></h2>
+
+<div class="label-row">
+<strong>KIND ATTN</strong>
+<span class="label-value" id="lContact"></span>
+</div>
+
+<div class="label-row">
+<strong>DEPARTMENT</strong>
+<span class="label-value" id="lDepartment"></span>
+</div>
+
+<div class="label-row">
+<strong>ADDRESS</strong>
+<span class="label-value" id="lAddress"></span>
+</div>
+
+<div class="label-row">
+<strong>STATE / PIN</strong>
+<span class="label-value" id="lState"></span>
+</div>
+
+<div class="label-row">
+<strong>LANDLINE</strong>
+<span class="label-value" id="lLandline"></span>
+</div>
+
+<div class="label-row">
+<strong>PHONE</strong>
+<span class="label-value" id="lPhone"></span>
+</div>
+
+<div class="label-section">
+SHIPMENT DETAILS
+</div>
+
+<div class="label-row">
+<strong>DISPATCH DATE</strong>
+<span class="label-value" id="lDate"></span>
+</div>
+
+<div class="label-row">
+<strong>BOXES</strong>
+<span class="label-value" id="lBoxes"></span>
+</div>
+
+<div class="label-row">
+<strong>SHIP THROUGH</strong>
+<span class="label-value" id="lShipping"></span>
+</div>
+
+<div class="label-row">
+<strong>RECEIVER PO</strong>
+<span class="label-value" id="lPO"></span>
+</div>
+
+<div class="label-row">
+<strong>ITEM</strong>
+<span class="label-value" id="lItem"></span>
+</div>
+
+<div class="label-section">
+FROM | ISTOS MEDICAL PVT. LTD.
+</div>
+
+<p id="lSender"></p>
+<p id="lSenderPhone"></p>
+
+</div>
+
+<div class="actions no-print">
+
+<button type="button" class="btn primary" id="printButton">
+Print Shipping Label
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- DISPATCH HISTORY -->
+
+<section id="historyPage" class="page">
+
+<div class="card">
+
+<h2>Dispatch History</h2>
+
+<input
+type="search"
+id="historySearch"
+placeholder="Search dispatch records..."
+>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Institution</th>
+<th>Contact</th>
+<th>Item</th>
+<th>Boxes</th>
+<th>Ship Through</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="historyTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+ISTOS Medical Pvt. Ltd. | Internal Dispatch Management System
+</footer>
+
+<script>
+"use strict";
+
+/* COMPANY DETAILS */
+
+const company = {
+    name: "ISTOS MEDICAL PVT. LTD.",
+    address:
+        "#51/5, Ground Floor, BSTN Heights, 2nd Cross, " +
+        "J.C. Industrial Area, Bikasipura Main Road, " +
+        "Yelachenahalli, Bengaluru 560 062",
+    office: "+91 80 2686 0607",
+    mobile: "9739868668"
+};
+
+/* STORAGE */
+
+const CUSTOMER_KEY = "istos_customers_v1";
+const DISPATCH_KEY = "istos_dispatches_v1";
+
+function loadData(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+let customers = loadData(CUSTOMER_KEY);
+let dispatches = loadData(DISPATCH_KEY);
+
+let currentLabel = null;
+
+/* HELPERS */
+
+function el(id) {
+    return document.getElementById(id);
+}
+
+function value(id) {
+    return el(id).value.trim();
+}
+
+function setValue(id, text) {
+    el(id).value = text ?? "";
+}
+
+function setText(id, text) {
+    el(id).textContent = text ?? "";
+}
+
+function makeId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
+function addOption(select, text, selectedValue = text) {
+    const option = document.createElement("option");
+    option.value = selectedValue;
+    option.textContent = text;
+    select.appendChild(option);
+}
+
+function unique(values) {
+    return [...new Set(values.filter(Boolean))].sort(
+        (a, b) => a.localeCompare(b)
+    );
+}
+
+/* NAVIGATION */
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.toggle(
+            "active",
+            page.id === pageId
+        );
+    });
+
+    document.querySelectorAll("nav button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === pageId
+        );
+    });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", () => {
+        if (button.dataset.page === "labelPage") {
+            previewLabel();
+        }
+
+        showPage(button.dataset.page);
+    });
+});
+
+/* CUSTOMER DROPDOWNS */
+
+function refreshInstitutions() {
+    const selected = value("institution");
+    const select = el("institution");
+
+    select.replaceChildren();
+    addOption(select, "Select Institution", "");
+
+    unique(customers.map(c => c.institution))
+        .forEach(name => addOption(select, name));
+
+    if ([...select.options].some(o => o.value === selected)) {
+        select.value = selected;
+    }
+
+    refreshContacts();
+}
+
+function refreshContacts() {
+    const institution = value("institution");
+    const contactSelect = el("contact");
+
+    contactSelect.replaceChildren();
+    addOption(contactSelect, "Select Contact", "");
+
+    const matching = customers.filter(
+        c => c.institution === institution
+    );
+
+    matching.forEach(c => {
+        addOption(contactSelect, c.contact, c.id);
+    });
+
+    clearCustomerDetails();
+
+    if (matching.length === 1) {
+        contactSelect.value = matching[0].id;
+        populateCustomer();
+    }
+}
+
+function clearCustomerDetails() {
+    [
+        "address",
+        "state",
+        "pincode",
+        "landline",
+        "phone"
+    ].forEach(id => setValue(id, ""));
+
+    el("department").replaceChildren();
+    addOption(el("department"), "Select Department", "");
+}
+
+function populateCustomer() {
+    const customer = customers.find(
+        c => c.id === value("contact")
+    );
+
+    if (!customer) {
+        clearCustomerDetails();
+        return;
+    }
+
+    setValue("address", customer.address);
+    setValue("state", customer.state);
+    setValue("pincode", customer.pincode);
+    setValue("landline", customer.landline);
+    setValue("phone", customer.phone);
+
+    const department = el("department");
+    department.replaceChildren();
+
+    addOption(department, "Select Department", "");
+
+    const departments = unique(
+        customers
+            .filter(c => c.institution === customer.institution)
+            .map(c => c.department)
+    );
+
+    departments.forEach(d => addOption(department, d));
+
+    department.value = customer.department || "";
+}
+
+el("institution").addEventListener(
+    "change",
+    refreshContacts
+);
+
+el("contact").addEventListener(
+    "change",
+    populateCustomer
+);
+
+/* CUSTOMER MASTER */
+
+function getCustomerFormData() {
+    return {
+        id: value("editCustomerId") || makeId(),
+        institution: value("cInstitution"),
+        contact: value("cContact"),
+        department: value("cDepartment"),
+        address: value("cAddress"),
+        state: value("cState"),
+        pincode: value("cPincode"),
+        landline: value("cLandline"),
+        phone: value("cPhone")
+    };
+}
+
+el("customerForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const customer = getCustomerFormData();
+
+    const duplicate = customers.some(c =>
+        c.id !== customer.id &&
+        c.institution.toLowerCase() ===
+            customer.institution.toLowerCase() &&
+        c.contact.toLowerCase() ===
+            customer.contact.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("This institution and contact already exist.");
+        return;
+    }
+
+    const index = customers.findIndex(
+        c => c.id === customer.id
+    );
+
+    if (index >= 0) {
+        customers[index] = customer;
+    } else {
+        customers.push(customer);
+    }
+
+    try {
+        saveData(CUSTOMER_KEY, customers);
+    } catch {
+        alert("Unable to save customer data in this browser.");
+        return;
+    }
+
+    resetCustomerForm();
+    refreshCustomerTable();
+    refreshInstitutions();
+
+    alert("Customer saved successfully.");
+});
+
+function resetCustomerForm() {
+    el("customerForm").reset();
+    setValue("editCustomerId", "");
+}
+
+function editCustomer(id) {
+    const customer = customers.find(c => c.id === id);
+    if (!customer) return;
+
+    const fields = {
+        editCustomerId: "id",
+        cInstitution: "institution",
+        cContact: "contact",
+        cDepartment: "department",
+        cAddress: "address",
+        cState: "state",
+        cPincode: "pincode",
+        cLandline: "landline",
+        cPhone: "phone"
+    };
+
+    Object.entries(fields).forEach(([field, property]) => {
+        setValue(field, customer[property]);
+    });
+
+    showPage("customerPage");
+    el("customerForm").scrollIntoView();
+}
+
+function deleteCustomer(id) {
+    if (!confirm("Delete this customer contact?")) return;
+
+    customers = customers.filter(c => c.id !== id);
+
+    saveData(CUSTOMER_KEY, customers);
+
+    refreshCustomerTable();
+    refreshInstitutions();
+}
+
+function refreshCustomerTable() {
+    const tbody = el("customerTable");
+    tbody.replaceChildren();
+
+    const search = value("customerSearch").toLowerCase();
+
+    const filtered = customers.filter(c =>
+        (
+            c.institution + " " +
+            c.contact + " " +
+            c.department
+        ).toLowerCase().includes(search)
+    );
+
+    filtered.forEach(customer => {
+        const tr = document.createElement("tr");
+
+        [
+            customer.institution,
+            customer.contact,
+            customer.department,
+            customer.state,
+            customer.phone
+        ].forEach(text => {
+            const td = document.createElement("td");
+            td.textContent = text || "";
+            tr.appendChild(td);
+        });
+
+        const actions = document.createElement("td");
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "btn primary small-btn";
+        edit.textContent = "Edit";
+        edit.addEventListener(
+            "click",
+            () => editCustomer(customer.id)
+        );
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn danger small-btn";
+        remove.textContent = "Delete";
+        remove.addEventListener(
+            "click",
+            () => deleteCustomer(customer.id)
+        );
+
+        actions.append(edit, remove);
+        tr.appendChild(actions);
+        tbody.appendChild(tr);
+    });
+}
+
+el("customerSearch").addEventListener(
+    "input",
+    refreshCustomerTable
+);
+
+el("resetCustomerButton").addEventListener(
+    "click",
+    resetCustomerForm
+);
+
+/* DISPATCH FORM */
+
+function getDispatchData() {
+    const selectedCustomer = customers.find(
+        c => c.id === value("contact")
+    );
+
+    return {
+        id: makeId(),
+        date: value("dispatchDate"),
+        boxes: Number(value("boxes")),
+        shipThrough: value("shipThrough"),
+        receiverPO: value("receiverPO"),
+        item: value("itemDescription"),
+
+        institution: value("institution"),
+        contact: selectedCustomer?.contact || "",
+        contactTitle: value("contactTitle"),
+        department: value("department"),
+
+        address: value("address"),
+        state: value("state"),
+        pincode: value("pincode"),
+        landline: value("landline"),
+        phone: value("phone")
+    };
+}
+
+function validateDispatch(data) {
+    if (!data.date) {
+        alert("Please enter dispatch date.");
+        return false;
+    }
+
+    if (!Number.isInteger(data.boxes) || data.boxes < 1) {
+        alert("Please enter a valid number of boxes.");
+        return false;
+    }
+
+    if (
+        !data.shipThrough ||
+        !data.item ||
+        !data.institution ||
+        !data.contact
+    ) {
+        alert("Please complete the required dispatch fields.");
+        return false;
+    }
+
+    return true;
+}
+
+el("dispatchForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const data = getDispatchData();
+
+    if (!validateDispatch(data)) return;
+
+    const updated = [data, ...dispatches];
+
+    try {
+        saveData(DISPATCH_KEY, updated);
+    } catch {
+        alert("Unable to save dispatch history.");
+        return;
+    }
+
+    dispatches = updated;
+    currentLabel = data;
+
+    refreshHistoryTable();
+    renderLabel(data);
+
+    alert("Dispatch saved successfully.");
+});
+
+function clearDispatch() {
+    el("dispatchForm").reset();
+
+    clearCustomerDetails();
+
+    el("contact").replaceChildren();
+    addOption(el("contact"), "Select Contact", "");
+
+    setToday();
+}
+
+el("clearButton").addEventListener(
+    "click",
+    clearDispatch
+);
+
+/* SHIPPING LABEL */
+
+function formatDate(dateString) {
+    if (!dateString) return "";
+
+    const parts = dateString.split("-");
+
+    if (parts.length !== 3) return dateString;
+
+    return `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
+
+function renderLabel(data) {
+    setText("lInstitution", data.institution);
+    setText(
+        "lContact",
+        `${data.contactTitle || ""} ${data.contact || ""}`.trim()
+    );
+    setText("lDepartment", data.department);
+    setText("lAddress", data.address);
+
+    setText(
+        "lState",
+        `${data.state || ""} - ${data.pincode || ""}`
+    );
+
+    setText("lLandline", data.landline);
+    setText("lPhone", data.phone);
+
+    setText("lDate", formatDate(data.date));
+    setText("lBoxes", data.boxes);
+    setText("lShipping", data.shipThrough);
+    setText("lPO", data.receiverPO);
+    setText("lItem", data.item);
+
+    setText("lSender", company.address);
+
+    setText(
+        "lSenderPhone",
+        `Office: ${company.office} | Mobile: ${company.mobile}`
+    );
+}
+
+function previewLabel() {
+    const data = getDispatchData();
+
+    if (!validateDispatch(data)) return false;
+
+    currentLabel = data;
+    renderLabel(data);
+
+    return true;
+}
+
+el("previewButton").addEventListener("click", () => {
+    if (previewLabel()) {
+        showPage("labelPage");
+    }
+});
+
+el("printButton").addEventListener("click", () => {
+    if (!currentLabel) {
+        alert("Please prepare a shipping label first.");
+        return;
+    }
+
+    window.print();
+});
+
+/* DISPATCH HISTORY */
+
+function refreshHistoryTable() {
+    const tbody = el("historyTable");
+    tbody.replaceChildren();
+
+    const search = value("historySearch").toLowerCase();
+
+    const filtered = dispatches.filter(d =>
+        (
+            d.date + " " +
+            d.institution + " " +
+            d.contact + " " +
+            d.item + " " +
+            d.receiverPO
+        ).toLowerCase().includes(search)
+    );
+
+    filtered.forEach(dispatch => {
+        const tr = document.createElement("tr");
+
+        [
+            formatDate(dispatch.date),
+            dispatch.institution,
+            dispatch.contact,
+            dispatch.item,
+            dispatch.boxes,
+            dispatch.shipThrough
+        ].forEach(text => {
+            const td = document.createElement("td");
+            td.textContent = text ?? "";
+            tr.appendChild(td);
+        });
+
+        const action = document.createElement("td");
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn primary small-btn";
+        button.textContent = "View Label";
+
+        button.addEventListener("click", () => {
+            currentLabel = dispatch;
+            renderLabel(dispatch);
+            showPage("labelPage");
+        });
+
+        action.appendChild(button);
+        tr.appendChild(action);
+        tbody.appendChild(tr);
+    });
+}
+
+el("historySearch").addEventListener(
+    "input",
+    refreshHistoryTable
+);
+
+/* INITIALIZATION */
+
+function setToday() {
+    const now = new Date();
+
+    const localDate = new Date(
+        now.getTime() -
+        now.getTimezoneOffset() * 60000
+    );
+
+    setValue(
+        "dispatchDate",
+        localDate.toISOString().slice(0, 10)
+    );
+}
+
+function initialize() {
+    setToday();
+
+    setValue("senderAddress", company.address);
+    setValue("officePhone", company.office);
+    setValue("officeMobile", company.mobile);
+
+    refreshInstitutions();
+    refreshCustomerTable();
+    refreshHistoryTable();
+
+    renderLabel({
+        institution: "",
+        contact: "",
+        contactTitle: "",
+        department: "",
+        address: "",
+        state: "",
+        pincode: "",
+        landline: "",
+        phone: "",
+        date: "",
+        boxes: "",
+        shipThrough: "",
+        receiverPO: "",
+        item: ""
+    });
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
