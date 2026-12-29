@@ -512,6 +512,36 @@ footer {
         border-bottom: 1px solid #17324f;
     }
 }
+
+/* FORCE BACKGROUND COLORS DURING PRINTING */
+
+@media print {
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .label-header {
+        background-color: #17324f !important;
+        color: #ffffff !important;
+    }
+
+    .label-section {
+        background-color: #245781 !important;
+        color: #ffffff !important;
+    }
+
+    .shipping-column .label-section {
+        background-color: #245781 !important;
+        color: #ffffff !important;
+    }
+
+    .sender-section .label-section {
+        background-color: #245781 !important;
+        color: #ffffff !important;
+    }
+}
     
 </style>
 </head>
@@ -823,10 +853,27 @@ placeholder="Search institution or contact..."
 
 <div class="label-preview" id="shippingLabel">
 
-    <div class="label-header">
-        ISTOS MEDICAL | DISPATCH SHIPPING LABEL
+<div class="label-header brand-header">
+
+    <img
+        src="istos-logo.png"
+        alt="ISTOS Medical Logo"
+        class="brand-logo"
+    >
+
+    <div class="brand-heading">
+
+        <div class="brand-company">
+            ISTOS MEDICAL
+        </div>
+
+        <div class="brand-subtitle">
+            DISPATCH SHIPPING LABEL
+        </div>
+
     </div>
 
+</div>
     <div class="shipping-grid">
 
         <!-- LEFT COLUMN: SHIP TO -->
