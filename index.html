@@ -342,9 +342,49 @@ footer {
         max-width: none;
     }
 
-    @page {
-        size: A4;
-        margin: 12mm;
+@page {
+    size: A5 portrait;
+    margin: 6mm;
+}
+
+@media print {
+
+    .label-preview {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        border: 1px solid #000;
+        font-size: 11px;
+    }
+
+    .label-header {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .label-section {
+        font-size: 11px;
+        padding: 7px;
+        margin-top: 10px;
+    }
+
+    .label-row {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .label-row strong {
+        width: 110px;
+    }
+
+    .label-preview h2 {
+        font-size: 15px;
+        margin: 10px 0;
+    }
+
+    .label-preview p {
+        font-size: 11px;
+        line-height: 1.4;
     }
 }
 </style>
