@@ -328,15 +328,21 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 .sender-from { font-size: 10px; font-weight: 600; }
 .sender-company { font-size: 18px; font-weight: 800; line-height: 1.1; }
 
-.sender-line {
-    margin: 6px 10px;
-    font-size: var(--screen-size, 11px);
-    line-height: 1.25;
-    white-space: nowrap;
-    overflow: hidden;
+/* SENDER ADDRESS AND CONTACT DETAILS */
+
+.sender-section .sender-line {
+    margin: 5px 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: #17324f;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-.sender-line:empty { display: none; }
+.sender-section .sender-line:empty {
+    display: none;
+}
 
 /* ========== 10. RESPONSIVE ========== */
 @media screen and (max-width: 700px) {
@@ -474,13 +480,23 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
     .sender-from    { font-size: 7px !important; line-height: 1 !important; }
     .sender-company { font-size: 17px !important; line-height: 1.1 !important; }
 
-    .sender-line {
-        font-size: 10px !important;
+/* FORCE SAME FONT SIZE FOR BOTH SENDER LINES */
+
+@media print {
+
+    .sender-section .sender-line,
+    .sender-section #lSender,
+    .sender-section #lSenderPhone {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        font-weight: 500 !important;
         white-space: normal !important;
         overflow: visible !important;
-        line-height: 1.25 !important;
+        color: #17324f !important;
     }
+
 }
+
 </style>
 </head>
 
