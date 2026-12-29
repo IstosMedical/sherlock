@@ -510,6 +510,35 @@ footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 
 }
 
+/* ============================================
+   ISTOS SHIPPING LABEL - DEFAULT FONT
+   SEGOE UI
+============================================ */
+
+.label-preview,
+.label-preview * {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+/* STICKER LABEL */
+
+.sticker-label,
+.sticker-label * {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+/* PRESERVE FONT DURING PRINTING */
+
+@media print {
+
+    .label-preview,
+    .label-preview *,
+    .sticker-label,
+    .sticker-label * {
+        font-family: "Segoe UI", Arial, sans-serif !important;
+    }
+
+}
 </style>
 </head>
 
