@@ -1507,6 +1507,7 @@ el("printButton").addEventListener("click", () => {
 /* DISPATCH HISTORY */
 
 function refreshHistoryTable() {
+
     const tbody = el("historyTable");
     tbody.replaceChildren();
 
@@ -1523,6 +1524,7 @@ function refreshHistoryTable() {
     );
 
     filtered.forEach(dispatch => {
+
         const tr = document.createElement("tr");
 
         [
@@ -1533,28 +1535,104 @@ function refreshHistoryTable() {
             dispatch.boxes,
             dispatch.shipThrough
         ].forEach(text => {
+
             const td = document.createElement("td");
+
             td.textContent = text ?? "";
+
             tr.appendChild(td);
+
         });
 
         const action = document.createElement("td");
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "btn primary small-btn";
-        button.textContent = "View Label";
+        /* VIEW LABEL BUTTON */
 
-        button.addEventListener("click", () => {
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+        viewButton.className = "btn primary small-btn";
+        viewButton.textContent = "View Label";
+
+        viewButton.addEventListener("click", () => {
+
             currentLabel = dispatch;
+
             renderLabel(dispatch);
+
             showPage("labelPage");
+
         });
 
-        action.appendChild(button);
+        /* DELETE BUTTON */
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.className = "btn danger small-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+
+            deleteDispatch(dispatch.id);
+
+        });
+
+        action.appendChild(viewButton);
+        action.appendChild(deleteButton);
+
         tr.appendChild(action);
+
         tbody.appendChild(tr);
+
     });
+
+}
+
+
+/* DELETE DISPATCH RECORD */
+
+function deleteDispatch(id) {
+
+    const record = dispatches.find(d => d.id === id);
+
+    if (!record) return;
+
+    const confirmation = confirm(
+        "Are you sure you want to delete this dispatch record?\n\n" +
+        "Institution: " + record.institution + "\n" +
+        "Dispatch Date: " + formatDate(record.date) + "\n\n" +
+        "This action cannot be undone."
+    );
+
+    if (!confirmation) return;
+
+    const updatedDispatches = dispatches.filter(
+        d => d.id !== id
+    );
+
+    try {
+
+        saveData(DISPATCH_KEY, updatedDispatches);
+
+        dispatches = updatedDispatches;
+
+        if (currentLabel && currentLabel.id === id) {
+            currentLabel = null;
+        }
+
+        refreshHistoryTable();
+
+        alert("Dispatch record deleted successfully.");
+
+    } catch (error) {
+
+        alert("Unable to delete dispatch record.");
+
+        console.error(error);
+
+    }
+
 }
 
 el("historySearch").addEventListener(
