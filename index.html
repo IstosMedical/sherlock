@@ -883,8 +883,13 @@ const company = {
 
 /* true  = address + phone numbers on ONE line
    false = address on line 1, phone numbers on line 2 */
-const SENDER_ONE_LINE = true;
+const SENDER_ONE_LINE = false;
 
+    function fitSenderLines() {
+    fitLine("lSender", 12, 11);
+    fitLine("lSenderPhone", 12, 11);
+}
+    
 /* Printable text width in mm: 150 - 9 left - 4 right - 6 text margins - 1 safety */
 const PRINT_TEXT_WIDTH_MM = 130;
 
