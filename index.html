@@ -697,84 +697,103 @@ placeholder="Search institution or contact..."
 
 <div class="label-preview" id="shippingLabel">
 
-<div class="label-header">
-ISTOS MEDICAL | DISPATCH SHIPPING LABEL
+    <div class="label-header">
+        ISTOS MEDICAL | DISPATCH SHIPPING LABEL
+    </div>
+
+    <div class="shipping-grid">
+
+        <!-- LEFT COLUMN: SHIP TO -->
+        <div class="shipping-column">
+
+            <div class="label-section">
+                SHIP TO
+            </div>
+
+            <h2 class="institution-name" id="lInstitution"></h2>
+
+            <div class="label-row">
+                <strong>KIND ATTN</strong>
+                <span class="label-value" id="lContact"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>DEPARTMENT</strong>
+                <span class="label-value" id="lDepartment"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>ADDRESS</strong>
+                <span class="label-value" id="lAddress"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>STATE / PIN</strong>
+                <span class="label-value" id="lState"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>LANDLINE</strong>
+                <span class="label-value" id="lLandline"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>PHONE</strong>
+                <span class="label-value" id="lPhone"></span>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: SHIPMENT DETAILS -->
+        <div class="shipping-column">
+
+            <div class="label-section">
+                SHIPMENT DETAILS
+            </div>
+
+            <div class="label-row">
+                <strong>DISPATCH DATE</strong>
+                <span class="label-value" id="lDate"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>BOXES</strong>
+                <span class="label-value" id="lBoxes"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>SHIP THROUGH</strong>
+                <span class="label-value" id="lShipping"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>RECEIVER PO</strong>
+                <span class="label-value" id="lPO"></span>
+            </div>
+
+            <div class="label-row">
+                <strong>ITEM</strong>
+                <span class="label-value" id="lItem"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FULL-WIDTH SENDER SECTION -->
+    <div class="sender-section">
+
+        <div class="label-section">
+            FROM | ISTOS MEDICAL PVT. LTD.
+        </div>
+
+        <p id="lSender"></p>
+        <p id="lSenderPhone"></p>
+
+    </div>
+
 </div>
-
-<div class="label-section">
-SHIP TO
-</div>
-
-<h2 id="lInstitution"></h2>
-
-<div class="label-row">
-<strong>KIND ATTN</strong>
-<span class="label-value" id="lContact"></span>
-</div>
-
-<div class="label-row">
-<strong>DEPARTMENT</strong>
-<span class="label-value" id="lDepartment"></span>
-</div>
-
-<div class="label-row">
-<strong>ADDRESS</strong>
-<span class="label-value" id="lAddress"></span>
-</div>
-
-<div class="label-row">
-<strong>STATE / PIN</strong>
-<span class="label-value" id="lState"></span>
-</div>
-
-<div class="label-row">
-<strong>LANDLINE</strong>
-<span class="label-value" id="lLandline"></span>
-</div>
-
-<div class="label-row">
-<strong>PHONE</strong>
-<span class="label-value" id="lPhone"></span>
-</div>
-
-<div class="label-section">
-SHIPMENT DETAILS
-</div>
-
-<div class="label-row">
-<strong>DISPATCH DATE</strong>
-<span class="label-value" id="lDate"></span>
-</div>
-
-<div class="label-row">
-<strong>BOXES</strong>
-<span class="label-value" id="lBoxes"></span>
-</div>
-
-<div class="label-row">
-<strong>SHIP THROUGH</strong>
-<span class="label-value" id="lShipping"></span>
-</div>
-
-<div class="label-row">
-<strong>RECEIVER PO</strong>
-<span class="label-value" id="lPO"></span>
-</div>
-
-<div class="label-row">
-<strong>ITEM</strong>
-<span class="label-value" id="lItem"></span>
-</div>
-
-<div class="label-section">
-FROM | ISTOS MEDICAL PVT. LTD.
-</div>
-
-<p id="lSender"></p>
-<p id="lSenderPhone"></p>
-
-</div>
-
+    
 <div class="actions no-print">
 
 <button type="button" class="btn primary" id="printButton">
