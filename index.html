@@ -6,11 +6,7 @@
 <title>ISTOS Medical | Dispatch Management System</title>
 
 <style>
-
-/* =========================================================
-   1. THEME
-========================================================= */
-
+/* ========== 1. THEME ========== */
 :root {
     --navy: #17324f;
     --blue: #245781;
@@ -21,14 +17,8 @@
     --danger: #c0392b;
 }
 
-
-/* =========================================================
-   2. GLOBAL
-========================================================= */
-
-* {
-    box-sizing: border-box;
-}
+/* ========== 2. GLOBAL ========== */
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -37,34 +27,17 @@ body {
     color: var(--text);
 }
 
-
-/* =========================================================
-   3. HEADER AND NAVIGATION
-========================================================= */
-
-header {
-    background: var(--navy);
-    color: white;
-    padding: 22px 30px;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 23px;
-}
-
-header p {
-    margin: 7px 0 0;
-    font-size: 13px;
-    color: #d7e5f1;
-}
+/* ========== 3. HEADER AND NAV ========== */
+header { background: var(--navy); color: #fff; padding: 22px 30px; }
+header h1 { margin: 0; font-size: 23px; }
+header p { margin: 7px 0 0; font-size: 13px; color: #d7e5f1; }
 
 nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     padding: 15px 25px;
-    background: white;
+    background: #fff;
     border-bottom: 1px solid var(--border);
 }
 
@@ -79,32 +52,15 @@ nav button {
 }
 
 nav button.active,
-nav button:hover {
-    background: var(--blue);
-    color: white;
-}
+nav button:hover { background: var(--blue); color: #fff; }
 
-
-/* =========================================================
-   4. MAIN CONTENT
-========================================================= */
-
-main {
-    max-width: 1250px;
-    margin: 25px auto;
-    padding: 0 20px;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
+/* ========== 4. MAIN ========== */
+main { max-width: 1250px; margin: 25px auto; padding: 0 20px; }
+.page { display: none; }
+.page.active { display: block; }
 
 .card {
-    background: white;
+    background: #fff;
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 20px;
@@ -120,79 +76,41 @@ main {
 
 .section-title {
     background: var(--blue);
-    color: white;
+    color: #fff;
     padding: 11px 15px;
     margin: 25px 0 18px;
     border-radius: 5px;
     font-weight: bold;
 }
 
-
-/* =========================================================
-   5. FORMS
-========================================================= */
-
+/* ========== 5. FORMS ========== */
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
-.field {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
 
-.field.full {
-    grid-column: 1 / -1;
-}
+label { font-weight: bold; font-size: 13px; margin-bottom: 7px; }
 
-label {
-    font-weight: bold;
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-input,
-select,
-textarea {
+input, select, textarea {
     width: 100%;
     padding: 11px;
     border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 14px;
-    background: white;
+    background: #fff;
     color: var(--text);
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: 2px solid #a9c9e6;
-}
+input:focus, select:focus, textarea:focus { outline: 2px solid #a9c9e6; }
+input[readonly], textarea[readonly] { background: #e8f5ed; }
+textarea { min-height: 75px; resize: vertical; }
 
-input[readonly],
-textarea[readonly] {
-    background: #e8f5ed;
-}
-
-textarea {
-    min-height: 75px;
-    resize: vertical;
-}
-
-
-/* =========================================================
-   6. BUTTONS
-========================================================= */
-
-.actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
+/* ========== 6. BUTTONS ========== */
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 25px; }
 
 .btn {
     padding: 12px 20px;
@@ -202,164 +120,103 @@ textarea {
     font-weight: bold;
 }
 
-.primary {
-    background: var(--blue);
-    color: white;
-}
+.primary   { background: var(--blue);   color: #fff; }
+.success   { background: var(--green);  color: #fff; }
+.secondary { background: #e8eef4;       color: var(--navy); }
+.danger    { background: var(--danger); color: #fff; }
+.small-btn { padding: 7px 10px; margin: 2px; font-size: 12px; }
 
-.success {
-    background: var(--green);
-    color: white;
-}
+/* ========== 7. TABLES ========== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th { background: var(--navy); color: #fff; padding: 12px; text-align: left; font-size: 13px; }
+td { padding: 11px; border-bottom: 1px solid var(--border); font-size: 13px; }
 
-.secondary {
-    background: #e8eef4;
-    color: var(--navy);
-}
+/* ========== 8. FOOTER ========== */
+footer { text-align: center; padding: 20px; color: #667788; font-size: 12px; }
 
-.danger {
-    background: var(--danger);
-    color: white;
-}
-
-.small-btn {
-    padding: 7px 10px;
-    margin: 2px;
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   7. TABLES
-========================================================= */
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th {
-    background: var(--navy);
-    color: white;
-    padding: 12px;
-    text-align: left;
-    font-size: 13px;
-}
-
-td {
-    padding: 11px;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-
-/* =========================================================
-   8. FOOTER
-========================================================= */
-
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #667788;
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   9. SHIPPING LABEL BASE
-========================================================= */
-
-.label-preview,
-.label-preview * {
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
+/* ========== 9. LABEL (SCREEN) ========== */
 .label-preview {
     max-width: 800px;
     margin: auto;
+    background: #fff;
     padding: 15px;
-    background: white;
     border: 2px solid var(--navy);
 }
 
 .label-section {
     background: var(--blue);
-    color: white;
-    padding: 8px;
-    font-size: 12px;
+    color: #fff;
+    padding: 9px;
+    margin-top: 12px;
     font-weight: bold;
+    font-size: 12px;
 }
 
 .label-row {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 6px;
+    gap: 10px;
+    padding: 8px;
     border-bottom: 1px solid var(--border);
 }
 
-.label-row strong {
-    font-size: 9px;
-    color: var(--blue);
+.label-row strong { width: 145px; flex-shrink: 0; }
+.label-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 45px;
+    background: var(--navy);
+    color: #fff;
 }
 
-.label-value {
-    font-size: 11px;
-    line-height: 1.3;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.brand-header img.brand-logo {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex: 0 0 24px;
 }
 
-
-/* =========================================================
-   10. TWO-COLUMN SHIPPING GRID
-========================================================= */
+.brand-heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.brand-company { font-size: 21px; font-weight: 800; line-height: 1.1; }
+.brand-subtitle { font-size: 10px; font-weight: 600; letter-spacing: .5px; }
 
 .shipping-grid {
     display: grid;
     grid-template-columns: 55% 45%;
-    width: 100%;
-    align-items: stretch;
     border-bottom: 1px solid var(--navy);
 }
 
-.shipping-column {
-    min-width: 0;
-    padding: 0 6px 8px;
+.shipping-column { min-width: 0; padding: 0 8px 10px; }
+.shipping-column:first-child { border-right: 1px solid var(--navy); }
+.shipping-column .label-section { margin-top: 0; padding: 9px; }
+
+.shipping-column .label-row {
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 11px;
 }
 
-.shipping-column:first-child {
-    border-right: 1px solid var(--navy);
-}
-
-.shipping-column .label-section {
-    margin: 0;
-}
+.shipping-column .label-row strong { width: auto; font-size: 9px; color: var(--blue); }
+.shipping-column .label-value { font-size: 11px; line-height: 1.35; }
 
 .institution-name {
-    margin: 0;
-    padding: 8px 5px;
     font-size: 15px;
-    font-weight: bold;
-    color: var(--navy);
+    padding: 8px 5px;
+    margin: 0;
     border: none;
     overflow-wrap: anywhere;
 }
 
-
-/* =========================================================
-   11. CONTACT AND SHIPMENT PAIRS
-========================================================= */
-
-.ship-to-pair,
-.shipment-pair {
+/* ===== KIND ATTN + DEPARTMENT SIDE BY SIDE (SCREEN) ===== */
+.ship-to-pair {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 0 8px;
 }
 
@@ -368,70 +225,95 @@ footer {
 }
 
 
-/* =========================================================
-   12. RIGHT-SIDE DELIVERY ADDRESS
-========================================================= */
-
-.address-column {
-    min-width: 0;
-    padding: 8px;
+/* ===== DELIVERY SECTION (SCREEN) ===== */
+.delivery-section {
+    border-bottom: 1px solid var(--navy);
 }
 
-.address-block {
-    display: flex;
+.delivery-section .label-row {
     flex-direction: column;
-    gap: 5px;
-    padding: 5px;
-    border-bottom: 1px solid var(--border);
-}
-
-.address-block strong,
-.address-meta-grid strong {
-    font-size: 10px;
-    color: var(--blue);
-}
-
-.address-block .label-value {
-    font-size: 12px;
-    line-height: 1.3;
-}
-
-.address-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 4px;
     padding: 7px 5px;
-}
-
-.address-meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-}
-
-.address-meta-item .label-value {
     font-size: 11px;
 }
 
-
-/* =========================================================
-   13. SENDER SECTION
-========================================================= */
-
-.sender-section {
-    width: 100%;
-    padding-bottom: 5px;
+.delivery-section .label-row strong {
+    width: auto;
+    font-size: 9px;
+    color: var(--blue);
 }
+
+.delivery-section .label-value {
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.delivery-section .delivery-inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 22px;
+}
+
+.delivery-inline .inline-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* ===== DELIVERY SECTION (PRINT) ===== */
+.delivery-section {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--navy) !important;
+}
+
+.delivery-section .label-row {
+    gap: 1px !important;
+    padding: 1mm !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.delivery-section .label-row strong {
+    font-size: 10px !important;
+    font-weight: bold !important;
+    line-height: 1.1 !important;
+}
+
+.delivery-section .label-value {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+}
+
+.delivery-section .delivery-inline {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 1mm 6mm !important;
+    border-bottom: none !important;
+}
+
+.delivery-inline .inline-item {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 2mm !important;
+}
+    
+/* Sender */
+.sender-section { padding-bottom: 5px; }
+.sender-section .label-section { margin-top: 0; }
 
 .sender-brand {
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
     padding: 7px 10px;
+    min-height: 40px;
     background: var(--blue);
-    color: white;
+    color: #fff;
 }
 
 .sender-brand img.sender-logo {
@@ -442,92 +324,55 @@ footer {
     flex: 0 0 24px;
 }
 
-.sender-brand-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-}
+.sender-brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sender-from { font-size: 10px; font-weight: 600; }
+.sender-company { font-size: 18px; font-weight: 800; line-height: 1.1; }
 
-.sender-from {
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.sender-company {
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.1;
-}
+/* SENDER ADDRESS AND CONTACT DETAILS */
 
 .sender-section .sender-line {
     margin: 5px 10px;
     font-size: 13px;
-    line-height: 1.3;
+    line-height: 1.35;
     font-weight: 500;
-    color: var(--navy);
+    color: #17324f;
     white-space: normal;
     overflow-wrap: anywhere;
 }
 
-.sender-line:empty {
+.sender-section .sender-line:empty {
     display: none;
 }
 
-
-/* =========================================================
-   14. RESPONSIVE SCREEN
-========================================================= */
-
+/* ========== 10. RESPONSIVE ========== */
 @media screen and (max-width: 700px) {
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    main {
-        padding: 0 10px;
-    }
-
-    .card {
-        padding: 15px;
-    }
+    .grid { grid-template-columns: 1fr; }
+    main { padding: 0 10px; }
+    .card { padding: 15px; }
+    .label-row { flex-direction: column; }
+    .label-row strong { width: auto; }
 }
 
 @media screen and (max-width: 600px) {
-
-    .shipping-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .shipping-column:first-child {
-        border-right: none;
-        border-bottom: 1px solid var(--navy);
-    }
-
-    .brand-company {
-        font-size: 17px;
-    }
-
-    .sender-company {
-        font-size: 15px;
-    }
+    .shipping-grid { grid-template-columns: 1fr; }
+    .shipping-column:first-child { border-right: none; border-bottom: 1px solid var(--navy); }
+    .brand-company { font-size: 17px; }
+    .sender-company { font-size: 15px; }
 }
 
+        /* KIND ATTN + DEPARTMENT SIDE BY SIDE (PRINT) */
+    .ship-to-pair {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0 2mm !important;
+    }
 
-/* =========================================================
-   15. PRINT PAGE SIZE
-========================================================= */
-
-@page {
-    size: 150mm 100mm;
-    margin: 0;
-}
-
-
-/* =========================================================
-   16. PRINT STYLES
-========================================================= */
+    .ship-to-pair .label-value {
+        font-weight: bold !important;
+    }
+    
+/* ========== 11. PRINT: 150 x 100 MM LANDSCAPE ========== */
+@page { size: 150mm 100mm; margin: 0; }
 
 @media print {
 
@@ -537,22 +382,15 @@ footer {
         print-color-adjust: exact !important;
     }
 
-    html,
-    body {
+    html, body {
         width: 150mm !important;
         height: 100mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: white !important;
+        background: #fff !important;
     }
 
-    header,
-    nav,
-    footer,
-    .no-print,
-    .actions {
-        display: none !important;
-    }
+    header, nav, footer, .no-print, .actions { display: none !important; }
 
     main {
         width: 150mm !important;
@@ -561,9 +399,7 @@ footer {
         padding: 0 !important;
     }
 
-    .page {
-        display: none !important;
-    }
+    .page { display: none !important; }
 
     #labelPage {
         display: block !important;
@@ -581,148 +417,84 @@ footer {
         box-shadow: none !important;
     }
 
-    #labelPage .card > h2 {
-        display: none !important;
-    }
+    #labelPage .card > h2 { display: none !important; }
 
-    /* PRINTABLE LABEL */
-
+    /* Padding (not margin) creates the safe area. Adjust the 9mm left value after a test print. */
     .label-preview {
         display: flex !important;
         flex-direction: column !important;
-
         width: 150mm !important;
         max-width: 150mm !important;
         height: 100mm !important;
-
         margin: 0 !important;
-
-        /* Safety margins inside the sticker */
-       padding: 10mm 5mm 3mm 5mm !important;
-
+        padding: 2mm 4mm 2mm 9mm !important;
         border: none !important;
-        background: white !important;
-
         overflow: hidden !important;
+        background: #fff !important;
     }
 
-    /* TWO-COLUMN GRID */
+    .brand-header { gap: 6px !important; min-height: 10mm !important; padding: 2mm 3mm !important; }
+    .brand-header img.brand-logo { width: 20px !important; height: 20px !important; flex: 0 0 20px !important; }
+    .brand-company  { font-size: 18px !important; line-height: 1.1 !important; }
+    .brand-subtitle { font-size: 10px !important; line-height: 1.1 !important; }
 
     .shipping-grid {
-        display: grid !important;
         grid-template-columns: 55% 45% !important;
-        flex: 0 0 auto !important;
+        width: 100% !important;
+        flex: 1 1 auto !important;
         min-height: 0 !important;
+        border-bottom: 1px solid var(--navy) !important;
     }
 
-    .shipping-column {
-        padding: 0 1mm !important;
-    }
-
-    /* SECTION HEADINGS */
+    .shipping-column { padding: 0 1mm !important; }
+    .shipping-column:first-child { border-right: 1px solid var(--navy) !important; }
 
     .shipping-column .label-section {
-        padding: 1mm 2mm !important;
-        font-size: 11px !important;
+        margin: 0 !important;
+        padding: 1.5mm 2mm !important;
+        font-size: 12px !important;
         line-height: 1.1 !important;
     }
-
-    /* INSTITUTION NAME */
 
     .institution-name {
         margin: 0 !important;
-        padding: 1mm !important;
-        font-size: 14px !important;
+        padding: 1.5mm 1mm !important;
+        font-size: 15px !important;
+        font-weight: bold !important;
         line-height: 1.15 !important;
     }
 
-    /* FIELD ROWS */
-
     .shipping-column .label-row {
-        padding: 0.8mm 1mm !important;
         gap: 1px !important;
-    }
-
-    .shipping-column .label-row strong {
-        font-size: 9px !important;
-        line-height: 1.1 !important;
-    }
-
-    .shipping-column .label-value {
-        font-size: 11px !important;
-        line-height: 1.2 !important;
-    }
-
-    /* CONTACT AND SHIPMENT PAIRS */
-
-    .ship-to-pair,
-    .shipment-pair {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 0 2mm !important;
-    }
-
-    /* RIGHT ADDRESS */
-
-    .address-column {
-        padding: 1mm 2mm !important;
-    }
-
-    .address-block {
         padding: 1mm !important;
-        gap: 1mm !important;
-    }
-
-    .address-block .label-value {
-        font-size: 11px !important;
-        line-height: 1.2 !important;
-    }
-
-    .address-meta-grid {
-        padding: 1mm !important;
-        gap: 1mm !important;
-    }
-
-    .address-meta-item .label-value {
-        font-size: 10px !important;
-    }
-
-    /* SENDER */
-
-    .sender-section {
-        width: 100% !important;
-        flex: 0 0 auto !important;
         margin: 0 !important;
-        padding: 0 !important;
+        border-bottom: 1px solid var(--border) !important;
     }
 
-    .sender-brand {
-        min-height: 8mm !important;
-        padding: 1mm 2mm !important;
-        background: var(--blue) !important;
-        color: white !important;
-    }
+    .shipping-column .label-row strong { font-size: 10px !important; font-weight: bold !important; line-height: 1.1 !important; }
+    .shipping-column .label-value { font-size: 12px !important; line-height: 1.2 !important; }
 
-    .sender-brand img.sender-logo {
-        width: 18px !important;
-        height: 18px !important;
-        flex: 0 0 18px !important;
-    }
+    .sender-section { width: 100% !important; flex: 0 0 auto !important; margin: 0 !important; padding: 0 !important; }
+    .sender-brand { width: 100% !important; gap: 5px !important; min-height: 8mm !important; padding: 1mm 3mm !important; }
+    .sender-brand img.sender-logo { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+    .sender-from    { font-size: 7px !important; line-height: 1 !important; }
+    .sender-company { font-size: 17px !important; line-height: 1.1 !important; }
 
-    .sender-from {
-        font-size: 8px !important;
-    }
+/* FORCE SAME FONT SIZE FOR BOTH SENDER LINES */
 
-    .sender-company {
-        font-size: 16px !important;
-    }
+@media print {
 
-    .sender-section .sender-line {
-        margin: 0.5mm 2mm !important;
-        font-size: 11px !important;
-        line-height: 1.2 !important;
+    .sender-section .sender-line,
+    .sender-section #lSender,
+    .sender-section #lSenderPhone {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        font-weight: 500 !important;
         white-space: normal !important;
+        overflow: visible !important;
+        color: #17324f !important;
     }
+
 }
 
 </style>
@@ -964,231 +736,118 @@ footer {
 
 </section>
 
-<!-- =====================================================
-     SHIPPING LABEL
-     ISTOS MEDICAL | 150mm x 100mm LANDSCAPE
-===================================================== -->
-
+<!-- SHIPPING LABEL -->
 <section id="labelPage" class="page">
+<div class="card">
 
-    <div class="card">
+<h2>Shipping Label Preview</h2>
 
-        <h2>Shipping Label Preview</h2>
+<div class="label-preview">
 
-        <!-- PRINTABLE LABEL -->
+    <div class="shipping-grid">
 
-        <div class="label-preview" id="shippingLabel">
+        <!-- LEFT: SHIP TO -->
+        <div class="shipping-column">
+            <div class="label-section">SHIP TO</div>
 
-            <!-- TWO-COLUMN GRID -->
+            <h2 class="institution-name" id="lInstitution"></h2>
 
-            <div class="shipping-grid">
+            <div class="ship-to-pair">
 
-                                <!-- SHIPMENT DETAILS -->
-
-                    <div class="label-section">
-                        SHIPMENT DETAILS
-                    </div>
-
-                    <!-- DISPATCH DATE + BOXES -->
-
-                    <div class="shipment-pair">
-
-                        <div class="label-row">
-                            <strong>DISPATCH DATE</strong>
-                            <span
-                                class="label-value"
-                                id="lDate">
-                            </span>
-                        </div>
-
-                        <div class="label-row">
-                            <strong>BOXES</strong>
-                            <span
-                                class="label-value"
-                                id="lBoxes">
-                            </span>
-                        </div>
-
-                    </div>
-               
-            <div class="shipping-grid">
-
-                <!-- =====================================
-                     LEFT COLUMN: SHIP TO + SHIPMENT
-                ====================================== -->
-
-                <div class="shipping-column">
-
-                    <div class="label-section">
-                        SHIP TO
-                    </div>
-
-                    <h2 class="institution-name" id="lInstitution"></h2>
-
-                    <div class="ship-to-pair">
-
-                        <div class="label-row">
-                            <strong>KIND ATTN</strong>
-                            <span class="label-value" id="lContact"></span>
-                        </div>
-
-                        <div class="label-row">
-                            <strong>DEPARTMENT</strong>
-                            <span class="label-value" id="lDepartment"></span>
-                        </div>
-
-                    </div>
-
-                    <div class="shipment-pair">
-
-                        <div class="label-row">
-                            <strong>SHIP THROUGH</strong>
-                            <span class="label-value" id="lShipping"></span>
-                        </div>
-
-                        <div class="label-row">
-                            <strong>RECEIVER PO</strong>
-                            <span class="label-value" id="lPO"></span>
-                        </div>
-
-                    </div>
-
-                    <div class="label-row">
-                        <strong>ITEM</strong>
-                        <span class="label-value" id="lItem"></span>
-                    </div>
-
+                <div class="label-row">
+                    <strong>KIND ATTN</strong>
+                    <span class="label-value" id="lContact"></span>
                 </div>
-                <!-- END LEFT COLUMN -->
 
-
-                <!-- =====================================
-                     RIGHT COLUMN: SHIPMENT DETAILS + ADDRESS
-                ====================================== -->
-
-                <div class="shipping-column address-column">
-
-                    <div class="label-section label-section-right">
-                        SHIPMENT DETAILS
-                    </div>
-
-                    <div class="shipment-pair">
-
-                        <div class="label-row">
-                            <strong>DISPATCH DATE</strong>
-                            <span class="label-value" id="lDate"></span>
-                        </div>
-
-                        <div class="label-row">
-                            <strong>BOXES</strong>
-                            <span class="label-value" id="lBoxes"></span>
-                        </div>
-
-                    </div>
-
-                    <div class="address-block">
-
-                        <strong>ADDRESS</strong>
-
-                        <span class="label-value" id="lAddress"></span>
-
-                    </div>
-
-                    <div class="address-meta-grid">
-
-                        <div class="address-meta-item">
-                            <strong>STATE / PIN</strong>
-                            <span class="label-value" id="lState"></span>
-                        </div>
-
-                        <div class="address-meta-item">
-                            <strong>LANDLINE</strong>
-                            <span class="label-value" id="lLandline"></span>
-                        </div>
-
-                        <div class="address-meta-item">
-                            <strong>PHONE</strong>
-                            <span class="label-value" id="lPhone"></span>
-                        </div>
-
-                    </div>
-
+                <div class="label-row">
+                    <strong>DEPARTMENT</strong>
+                    <span class="label-value" id="lDepartment"></span>
                 </div>
-                <!-- END RIGHT COLUMN -->
 
             </div>
-            <!-- END SHIPPING GRID -->
 
+        <!-- RIGHT: SHIPMENT DETAILS -->
+        <div class="shipping-column">
+            <div class="label-section">SHIPMENT DETAILS</div>
 
-            <!-- =========================================
-                 FULL-WIDTH SENDER SECTION
-            ========================================== -->
-
-            <div class="sender-section">
-
-                <!-- SENDER BRAND -->
-
-                <div class="label-section sender-brand">
-
-                    <img
-                        src="istos-logo.png"
-                        alt="ISTOS Medical Logo"
-                        class="sender-logo">
-
-                    <div class="sender-brand-text">
-
-                        <span class="sender-from">
-                            FROM
-                        </span>
-
-                        <span class="sender-company">
-                            ISTOS MEDICAL PVT. LTD.
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <!-- SENDER ADDRESS -->
-
-                <p
-                    class="sender-line"
-                    id="lSender">
-                </p>
-
-                <!-- SENDER CONTACT DETAILS -->
-
-                <p
-                    class="sender-line"
-                    id="lSenderPhone">
-                </p>
-
+            <div class="label-row">
+                <strong>DISPATCH DATE</strong>
+                <span class="label-value" id="lDate"></span>
             </div>
-            <!-- END SENDER SECTION -->
 
-        </div>
-        <!-- END PRINTABLE LABEL -->
+            <div class="label-row">
+                <strong>BOXES</strong>
+                <span class="label-value" id="lBoxes"></span>
+            </div>
 
+            <div class="label-row">
+                <strong>SHIP THROUGH</strong>
+                <span class="label-value" id="lShipping"></span>
+            </div>
 
-        <!-- PRINT BUTTON: OUTSIDE LABEL -->
+            <div class="label-row">
+                <strong>RECEIVER PO</strong>
+                <span class="label-value" id="lPO"></span>
+            </div>
 
-        <div class="actions no-print">
-
-            <button
-                type="button"
-                class="btn primary"
-                id="printButton">
-
-                Print Shipping Label
-
-            </button>
-
+            <div class="label-row">
+                <strong>ITEM</strong>
+                <span class="label-value" id="lItem"></span>
+            </div>
         </div>
 
     </div>
 
+    <!-- FULL-WIDTH DELIVERY DETAILS (BELOW THE GRID) -->
+    <div class="delivery-section">
+
+        <div class="label-row">
+            <strong>ADDRESS</strong>
+            <span class="label-value" id="lAddress"></span>
+        </div>
+
+        <div class="label-row delivery-inline">
+            <div class="inline-item">
+                <strong>STATE / PIN</strong>
+                <span class="label-value" id="lState"></span>
+            </div>
+
+            <div class="inline-item">
+                <strong>LANDLINE</strong>
+                <span class="label-value" id="lLandline"></span>
+            </div>
+
+            <div class="inline-item">
+                <strong>PHONE</strong>
+                <span class="label-value" id="lPhone"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SENDER -->
+    <div class="sender-section">
+        <div class="label-section sender-brand">
+            <img src="istos-logo.png" alt="ISTOS Medical Logo" class="sender-logo">
+            <div class="sender-brand-text">
+                <span class="sender-from">FROM</span>
+                <span class="sender-company">ISTOS MEDICAL PVT. LTD.</span>
+            </div>
+        </div>
+
+        <p class="sender-line" id="lSender"></p>
+        <p class="sender-line" id="lSenderPhone"></p>
+    </div>
+
+</div>
+
+<div class="actions no-print">
+    <button type="button" class="btn primary" id="printButton">Print Shipping Label</button>
+</div>
+
+</div>
 </section>
-    
+
 <!-- DISPATCH HISTORY -->
 <section id="historyPage" class="page">
 <div class="card">
