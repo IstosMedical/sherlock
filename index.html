@@ -401,49 +401,56 @@ footer {
     letter-spacing: .5px;
 }
 
-/* Sender section */
+/* Sender */
 .sender-section {
-    padding-bottom: 5px;
-}
-
-.sender-section .label-section {
-    margin-top: 0;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 .sender-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 10px;
-    min-height: 40px;
-    background: var(--blue);
-    color: #fff;
+    width: 100% !important;
+    gap: 5px !important;
+    min-height: 8mm !important;
+    padding: 1mm 3mm !important;
 }
 
 .sender-brand img.sender-logo {
-    display: block;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    flex: 0 0 24px;
-}
-
-.sender-brand-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
 }
 
 .sender-from {
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 7px !important;
+    line-height: 1 !important;
 }
 
 .sender-company {
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.1;
+    font-size: 17px !important;
+    line-height: 1.1 !important;
+}
+
+/* Sender address and contact details */
+.sender-section #lSender,
+.sender-section #lSenderPhone {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    font-weight: 500 !important;
+    color: var(--navy) !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Space between address and phone */
+.sender-section #lSenderPhone::before {
+    content: " | ";
 }
 
 .sender-section .sender-line {
@@ -1099,63 +1106,80 @@ footer {
         </div><!-- /.shipping-column -->
       </div><!-- /.shipping-grid -->
 
-      <!-- SENDER: now inside label-preview -->
-      <div class="sender-section">
-        <div class="label-section sender-brand">
-          <img src="istos-logo.png" alt="ISTOS Medical Logo" class="sender-logo">
-          <div class="sender-brand-text">
+<!-- SENDER: inside label-preview -->
+<div class="sender-section">
+
+    <div class="label-section sender-brand">
+        <img src="istos-logo.png"
+             alt="ISTOS Medical Logo"
+             class="sender-logo">
+
+        <div class="sender-brand-text">
             <span class="sender-from">FROM</span>
-            <span class="sender-company">ISTOS MEDICAL PVT. LTD.</span>
-          </div>
+            <span class="sender-company">
+                ISTOS MEDICAL PVT. LTD.
+            </span>
         </div>
-
-        <p class="sender-line" id="lSender"></p>
-        <p class="sender-line" id="lSenderPhone"></p>
-      </div><!-- /.sender-section -->
-
-    </div><!-- /.label-preview -->
-
-    <div class="actions no-print">
-      <button type="button" class="btn primary" id="printButton">
-        Print Shipping Label
-      </button>
     </div>
 
-  </div><!-- /.card -->
+    <!-- Sender address and phone numbers together -->
+    <div class="sender-line">
+        <span id="lSender"></span>
+        <span id="lSenderPhone"></span>
+    </div>
+
+</div><!-- /.sender-section -->
+
+</div><!-- /.label-preview -->
+
+<div class="actions no-print">
+    <button type="button"
+            class="btn primary"
+            id="printButton">
+        Print Shipping Label
+    </button>
+</div>
+
+</div><!-- /.card -->
 </section>
-    
+
+
 <!-- DISPATCH HISTORY -->
 <section id="historyPage" class="page">
-<div class="card">
+    <div class="card">
 
-<h2>Dispatch History</h2>
+        <h2>Dispatch History</h2>
 
-<input type="search" id="historySearch" placeholder="Search dispatch records...">
+        <input type="search"
+               id="historySearch"
+               placeholder="Search dispatch records...">
 
-<div class="table-wrap">
-<table>
-    <thead>
-        <tr>
-            <th>Date</th>
-            <th>Institution</th>
-            <th>Contact</th>
-            <th>Item</th>
-            <th>Boxes</th>
-            <th>Ship Through</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody id="historyTable"></tbody>
-</table>
-</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Institution</th>
+                        <th>Contact</th>
+                        <th>Item</th>
+                        <th>Boxes</th>
+                        <th>Ship Through</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-</div>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+
+    </div>
 </section>
 
 </main>
 
 <footer>
-ISTOS Medical Pvt. Ltd. | Internal Dispatch Management System
+    ISTOS Medical Pvt. Ltd. |
+    Internal Dispatch Management System
 </footer>
 
 <script>
@@ -1165,26 +1189,54 @@ ISTOS Medical Pvt. Ltd. | Internal Dispatch Management System
 
 const company = {
     name: "ISTOS MEDICAL PVT. LTD.",
+
     address:
         "#51/5, Ground Floor, BSTN Heights, 2nd Cross, " +
         "J.C. Industrial Area, Bikasipura Main Road, " +
         "Yelachenahalli, Bengaluru 560 062",
+
     office: "+91 80 2686 0607",
     mobile: "9739868668"
 };
 
-/* true  = address + phone numbers on ONE line
-   false = address on line 1, phone numbers on line 2 */
-const SENDER_ONE_LINE = false;
+
+/* ========== SENDER DISPLAY SETTINGS ========== */
+
+/*
+Sender address and phone numbers are displayed
+continuously in the same container.
+
+The browser will automatically wrap the text
+when the available width is reached.
+*/
+
+const SENDER_ONE_LINE = true;
+
+
+/* ========== SENDER TEXT FITTING ========== */
 
 function fitSenderLines() {
-    fitLine("lSender", 12, 10);
-    fitLine("lSenderPhone", 12, 9);
-}
-    
-/* Printable text width in mm: 150 - 9 left - 4 right - 6 text margins - 1 safety */
-const PRINT_TEXT_WIDTH_MM = 130;
 
+    const senderAddress = document.getElementById("lSender");
+    const senderPhone = document.getElementById("lSenderPhone");
+
+    if (!senderAddress || !senderPhone) return;
+
+    senderAddress.style.fontSize = "11px";
+    senderPhone.style.fontSize = "11px";
+
+    senderAddress.style.whiteSpace = "normal";
+    senderPhone.style.whiteSpace = "normal";
+
+    senderAddress.style.overflow = "visible";
+    senderPhone.style.overflow = "visible";
+}
+
+
+/* Printable text width in mm */
+
+const PRINT_TEXT_WIDTH_MM = 130;
+    
 /* ========== STORAGE ========== */
 
 const CUSTOMER_KEY = "istos_customers_v1";
