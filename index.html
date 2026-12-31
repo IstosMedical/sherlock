@@ -719,9 +719,20 @@ footer {
     font-size: 12px !important;
     line-height: 1.3 !important;
     font-weight: 500 !important;
-    white-space: normal !important;
     overflow: visible !important;
     color: var(--navy) !important;
+}
+
+/* Address can wrap normally */
+.sender-section #lSender {
+    white-space: normal !important;
+}
+
+/* Office and mobile numbers stay on one line */
+.sender-section #lSenderPhone {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
 }
 
 @media print {
@@ -1166,9 +1177,9 @@ const company = {
    false = address on line 1, phone numbers on line 2 */
 const SENDER_ONE_LINE = false;
 
-    function fitSenderLines() {
-    fitLine("lSender", 12, 11);
-    fitLine("lSenderPhone", 12, 11);
+function fitSenderLines() {
+    fitLine("lSender", 12, 10);
+    fitLine("lSenderPhone", 12, 9);
 }
     
 /* Printable text width in mm: 150 - 9 left - 4 right - 6 text margins - 1 safety */
