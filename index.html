@@ -686,7 +686,7 @@ footer {
     width: 100% !important;
     flex: 0 0 auto !important;
     margin: 0 !important;
-    padding: 0 4mm 0 9mm !important;
+    padding: 0 !important;
 }
 
 .sender-brand {
@@ -1066,54 +1066,53 @@ footer {
             <strong>ADDRESS</strong>
             <span class="label-value two-line-address" id="lAddress"></span>
           </div>
-            
-            <!-- Row 7: State + Mobile + Landline -->
-            <div class="ship-to-triple">
-              <div class="label-row">
-                <strong>STATE</strong>
-                <span class="label-value" id="lState"></span>
-              </div>
 
-              <div class="label-row">
-                <strong>MOBILE</strong>
-                <span class="label-value" id="lPhone"></span>
-              </div>
-
-              <div class="label-row">
-                <strong>LANDLINE</strong>
-                <span class="label-value" id="lLandline"></span>
-              </div>
+          <!-- Row 7: State + Mobile + Landline -->
+          <div class="ship-to-triple">
+            <div class="label-row">
+              <strong>STATE</strong>
+              <span class="label-value" id="lState"></span>
             </div>
 
-          </div><!-- /.shipping-column -->
-        </div><!-- /.shipping-grid -->
-      </div><!-- /.label-preview -->
-    </div><!-- /.card -->
-</section>
+            <div class="label-row">
+              <strong>MOBILE</strong>
+              <span class="label-value" id="lPhone"></span>
+            </div>
 
-    <!-- SENDER -->
-    <div class="sender-section">
+            <div class="label-row">
+              <strong>LANDLINE</strong>
+              <span class="label-value" id="lLandline"></span>
+            </div>
+          </div>
+
+        </div><!-- /.shipping-column -->
+      </div><!-- /.shipping-grid -->
+
+      <!-- SENDER: now inside label-preview -->
+      <div class="sender-section">
         <div class="label-section sender-brand">
-            <img src="istos-logo.png" alt="ISTOS Medical Logo" class="sender-logo">
-            <div class="sender-brand-text">
-                <span class="sender-from">FROM</span>
-                <span class="sender-company">ISTOS MEDICAL PVT. LTD.</span>
-            </div>
+          <img src="istos-logo.png" alt="ISTOS Medical Logo" class="sender-logo">
+          <div class="sender-brand-text">
+            <span class="sender-from">FROM</span>
+            <span class="sender-company">ISTOS MEDICAL PVT. LTD.</span>
+          </div>
         </div>
 
         <p class="sender-line" id="lSender"></p>
         <p class="sender-line" id="lSenderPhone"></p>
+      </div><!-- /.sender-section -->
+
+    </div><!-- /.label-preview -->
+
+    <div class="actions no-print">
+      <button type="button" class="btn primary" id="printButton">
+        Print Shipping Label
+      </button>
     </div>
 
-</div>
-
-<div class="actions no-print">
-    <button type="button" class="btn primary" id="printButton">Print Shipping Label</button>
-</div>
-
-</div>
+  </div><!-- /.card -->
 </section>
-
+    
 <!-- DISPATCH HISTORY -->
 <section id="historyPage" class="page">
 <div class="card">
